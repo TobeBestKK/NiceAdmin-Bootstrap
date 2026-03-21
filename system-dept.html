@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>部门管理页-XX管理系统</title>
+
+    <link href="assets/img/favicon.png" rel="icon" />
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+    <link href="assets/css/style.css" rel="stylesheet" />
+
+    <style>
+        .dept-search-card,
+        .dept-table-card {
+            border: 1px solid #dfe3ea;
+            border-radius: 2px;
+            background: #fff;
+            margin-bottom: 12px;
+        }
+
+
+
+        .dept-search-card {
+            padding: 18px 18px 14px;
+        }
+
+        .dept-table-card {
+            padding: 14px 12px 16px;
+        }
+
+        .dept-table .table {
+            margin-bottom: 0;
+            font-size: 15px;
+        }
+
+        .dept-table thead th {
+            background: #f1f1f4;
+            border-bottom: 1px solid #e5e8ee;
+            color: #212529;
+            font-weight: 700;
+            white-space: nowrap;
+            padding: 10px 8px;
+        }
+
+        .dept-table tbody td {
+            vertical-align: middle;
+            color: #343a40;
+            white-space: nowrap;
+            padding: 10px 8px;
+            border-color: #eceff4;
+        }
+
+        .dept-table tbody tr:hover {
+            background: #fafcff;
+        }
+
+        .dept-op-btn {
+            border: 0;
+            background: transparent;
+            font-size: 15px;
+            padding: 0;
+            margin-right: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .dept-op-btn:last-child {
+            margin-right: 0;
+        }
+
+        .dept-op-edit,
+        .dept-op-add {
+            color: #2f80ed;
+        }
+
+        .dept-op-stop {
+            color: #e55353;
+        }
+
+        .dept-op-start {
+            color: #6ea843;
+        }
+
+        .dept-tree-prefix {
+            color: #c2c7d0;
+            margin-right: 4px;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        .dept-mini-title {
+            font-size: 15px;
+            font-weight: 800;
+            margin: 20px 0 18px;
+            color: #2d2f33;
+        }
+
+        @media (max-width: 992px) {
+            .dept-search-card .row>div {
+                margin-bottom: 8px;
+            }
+
+            .dept-table {
+                overflow-x: auto;
+            }
+
+            .dept-mini-title {
+                font-size: 15px;
+            }
+        }
+
+        /* 部门新增弹窗：仅作用于 createDeptModalEl */
+        #createDeptModalEl .modal-dialog {
+            max-width: 800px;
+        }
+
+        #createDeptModalEl .modal-content {
+            border-radius: 0;
+            border: 1px solid #e9ecef;
+            box-shadow: none;
+        }
+
+        #createDeptModalEl .modal-header {
+            padding: 18px 26px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        #createDeptModalEl .modal-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #2e3135;
+        }
+
+        #createDeptModalEl .modal-body {
+            padding: 24px 26px 18px;
+        }
+
+        #createDeptModalEl .modal-footer {
+            border-top: 1px solid #e9ecef;
+            padding: 16px 26px 18px;
+            gap: 12px;
+        }
+
+        #createDeptModalEl .create-top-row,
+        #createDeptModalEl .create-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        #createDeptModalEl .create-top-row {
+            margin-bottom: 20px;
+        }
+
+        #createDeptModalEl .create-form-row+.create-form-row {
+            margin-top: 18px;
+        }
+
+        #createDeptModalEl .line-item {
+            display: flex;
+            align-items: center;
+        }
+
+        #createDeptModalEl .line-label {
+            width: 100px;
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #2f3338;
+            line-height: 1;
+        }
+
+        #createDeptModalEl .line-label.required::before {
+            content: "*";
+            color: #f04e4e;
+            margin-right: 4px;
+        }
+
+        #createDeptModalEl .line-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: #2f3338;
+        }
+
+        #createDeptModalEl .line-input {
+            height: 40px;
+            font-size: 15px;
+            border: 2px solid #d7dbe1;
+            border-radius: 10px;
+            padding: 6px 10px;
+        }
+
+        #createDeptModalEl .btn-cancel,
+        #createDeptModalEl .btn-confirm {
+            min-width: 110px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        #createDeptModalEl .btn-cancel {
+            border: 2px solid #d4d8df;
+            background: #fff;
+            color: #707781;
+        }
+
+        #createDeptModalEl .btn-confirm {
+            border: 0;
+            background: #2388f7;
+            color: #fff;
+        }
+
+        .dept-search-card .dept-search-form {
+            max-width: 1200px;
+            margin: 0;
+            justify-content: flex-start;
+            row-gap: 10px;
+        }
+
+        .dept-search-card .dept-search-form>[class*="col-"] {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .dept-search-card .search-field {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .dept-search-card .search-field label {
+            margin: 0;
+            min-width: 46px;
+            text-align: left;
+            line-height: 1;
+        }
+
+        .dept-search-card .search-field .form-control,
+        .dept-search-card .search-field .form-select {
+            width: 200px;
+            flex: 0 0 200px;
+        }
+
+        .dept-search-card .search-actions {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (max-width: 992px) {
+            .dept-search-card .search-field {
+                justify-content: flex-start;
+            }
+
+            .dept-search-card .search-field .form-control,
+            .dept-search-card .search-field .form-select {
+                width: calc(100% - 54px);
+                flex: 1 1 auto;
+            }
+
+            .dept-search-card .search-actions {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header" class="header fixed-top d-flex align-items-center">
+        <div class="d-flex align-items-center w-100">
+            <div class="d-flex align-items-center">
+                <a href="index.html" class="logo d-flex align-items-center">
+                    <img src="assets/img/logo.png" alt="logo" />
+                    <span class="d-none d-lg-block">XX管理系统</span>
+                </a>
+                <i class="bi bi-list toggle-sidebar-btn ms-3"></i>
+            </div>
+
+            <nav class="header-nav ms-auto">
+                <ul class="d-flex align-items-center mb-0">
+                    <li class="nav-item dropdown pe-3">
+                        <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#">
+                            <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle" />
+                            <span class="d-none d-md-block ps-2">用户名</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <aside id="sidebar" class="sidebar">
+        <ul class="sidebar-nav" id="sidebar-nav">
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="index.html">
+                    <i class="bi bi-grid"></i><span>主页</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-target="#system-nav" data-bs-toggle="collapse" href="#">
+                    <i class="bi bi-menu-button-wide"></i><span>系统管理</span><i class="bi bi-chevron-down ms-auto"></i>
+                </a>
+                <ul id="system-nav" class="nav-content collapse show" data-bs-parent="#sidebar-nav">
+                    <li>
+                        <a href="system-user.html"><i class="bi bi-circle-fill"></i><span>用户管理</span></a>
+                    </li>
+                    <li>
+                        <a href="system-role.html"><i class="bi bi-circle-fill"></i><span>角色管理</span></a>
+                    </li>
+                    <li>
+                        <a href="system-dept.html" class="active"><i class="bi bi-circle-fill"></i><span>部门管理</span></a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </aside>
+
+    <main id="main" class="main">
+        <div class="pagetitle">
+            <h1>部门管理</h1>
+            <nav>
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">主页</a></li>
+                    <li class="breadcrumb-item active">部门管理</li>
+                </ol>
+            </nav>
+        </div>
+
+        <div class="dept-search-card">
+            <form id="deptSearchForm" class="row g-2 align-items-center dept-search-form">
+                <div class="col-lg-3 col-md-6">
+                    <div class="search-field">
+                        <label for="searchName">名称:</label>
+                        <input type="text" class="form-control form-control-sm" id="searchName" placeholder="请输入" />
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="search-field"> <label for="searchType">类型:</label> <select
+                            class="form-select form-select-sm search-select" id="searchType">
+                            <option value="">请选择</option>
+                            <option value="总公司">总公司</option>
+                            <option value="分公司">分公司</option>
+                            <option value="部门">部门</option>
+                        </select> </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="search-field"> <label for="searchStatus">状态:</label> <select
+                            class="form-select form-select-sm search-select" id="searchStatus">
+                            <option value="">请选择</option>
+                            <option value="启用">启用</option>
+                            <option value="停用">停用</option>
+                        </select> </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="search-actions"> <button type="submit" class="btn btn-primary btn-sm"><i
+                                class="bi bi-search"></i> 查
+                            询</button> <button type="reset" class="btn btn-light btn-sm border">重 置</button> </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="dept-table-card">
+            <div class="mb-2">
+                <button type="button" id="openCreateRootBtn" class="btn btn-primary btn-sm">新 增</button>
+            </div>
+
+            <div class="dept-table">
+                <table class="table table-sm table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>名称</th>
+                            <th>编号</th>
+                            <th>类型</th>
+                            <th>状态</th>
+                            <th>负责人</th>
+                            <th>电话</th>
+                            <th>更新时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deptTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="modal fade dept-modal" id="createDeptModalEl" tabindex="-1" aria-hidden="true">
+            <form id="createDeptForm" class="needs-validation" novalidate>
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">部门新增</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <input type="hidden" id="createParentId" />
+
+                            <div class="create-top-row">
+                                <div class="line-item">
+                                    <span class="line-label">上级部门:</span>
+                                    <span class="line-value" id="createParentName">总公司</span>
+                                </div>
+                                <div class="line-item">
+                                    <label class="line-label required" for="createCodeInput">编号:</label>
+                                    <input id="createCodeInput" type="text" class="form-control line-input" value="#03">
+                                </div>
+                            </div>
+
+                            <div class="create-form-row">
+                                <div class="line-item">
+                                    <label class="line-label required" for="createName">名称:</label>
+                                    <input type="text" class="form-control line-input" id="createName" placeholder="请输入"
+                                        required />
+                                </div>
+                                <div class="line-item">
+                                    <label class="line-label required" for="createType">类型:</label>
+                                    <select class="form-select line-input" id="createType" required>
+                                        <option value="">请选择</option>
+                                        <option value="总公司">总公司</option>
+                                        <option value="分公司">分公司</option>
+                                        <option value="部门">部门</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="create-form-row">
+                                <div class="line-item">
+                                    <label class="line-label" for="createOwner">负责人:</label>
+                                    <input type="text" class="form-control line-input" id="createOwner"
+                                        placeholder="请输入" />
+                                </div>
+                                <div class="line-item">
+                                    <label class="line-label" for="createPhone">电话:</label>
+                                    <input type="text" class="form-control line-input" id="createPhone"
+                                        placeholder="请输入" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">取 消</button>
+                            <button type="submit" class="btn btn-confirm">确 定</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+
+
+        <div class="modal fade dept-modal" id="editDeptModalEl" tabindex="-1" aria-hidden="true">
+            <form id="editDeptForm" class="needs-validation" novalidate>
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">部门编辑</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="dept-parent-bar">
+                                <span>上级部门：<strong id="editParentName">总公司</strong></span>
+                                <span>编号：<strong id="editCodeText">#02</strong></span>
+                            </div>
+
+                            <input type="hidden" id="editId" />
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label dept-required">名称</label>
+                                    <input type="text" class="form-control" id="editName" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label dept-required">类型</label>
+                                    <select class="form-select" id="editType" required>
+                                        <option value="">请选择</option>
+                                        <option value="总公司">总公司</option>
+                                        <option value="分公司">分公司</option>
+                                        <option value="部门">部门</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">负责人</label>
+                                    <input type="text" class="form-control" id="editOwner" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">电话</label>
+                                    <input type="text" class="form-control" id="editPhone" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-light border" data-bs-dismiss="modal">取 消</button>
+                            <button type="submit" class="btn btn-primary">确 定</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer id="footer" class="footer">
+        <div class="copyright">
+            &copy; Copyright <strong><span>XX管理系统</span></strong>. All Rights Reserved
+        </div>
+        <div class="credits">Designed by 2023030101023-刘康</div>
+    </footer>
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+            class="bi bi-arrow-up-short"></i></a>
+
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script>
+        function nowTime() {
+            var d = new Date();
+            var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+            return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " +
+                pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+        }
+
+        function escapeHtml(text) {
+            return String(text || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        var deptList = [
+            { id: 1, parentId: null, level: 0, name: "深圳总公司", code: "#01", type: "分公司", status: "启用", owner: "张三", phone: "0755-12345678", updateAt: "2017-10-31 23:12:00" },
+            { id: 2, parentId: 1, level: 1, name: "IT部门", code: "#0101", type: "业务部门", status: "启用", owner: "", phone: "", updateAt: "2017-10-31 23:12:00" },
+            { id: 3, parentId: 2, level: 2, name: "研发部", code: "#010101", type: "业务部门", status: "启用", owner: "", phone: "", updateAt: "2017-10-31 23:12:00" },
+            { id: 4, parentId: 2, level: 2, name: "运维部", code: "#010102", type: "业务部门", status: "停用", owner: "", phone: "", updateAt: "2017-10-31 23:12:00" },
+            { id: 5, parentId: null, level: 0, name: "中山分公司", code: "#02", type: "分公司", status: "启用", owner: "李四", phone: "0760-12345678", updateAt: "2017-10-31 23:12:00" }
+        ];
+
+        function nextDeptId() {
+            var max = 0;
+            deptList.forEach(function (d) {
+                if (d.id > max) max = d.id;
+            });
+            return max + 1;
+        }
+
+        function nextDeptCode() {
+            var max = 0;
+            deptList.forEach(function (d) {
+                var numeric = parseInt(String(d.code).replace("#", ""), 10);
+                if (!isNaN(numeric) && numeric > max) max = numeric;
+            });
+            var next = String(max + 1);
+            while (next.length < 2) next = "0" + next;
+            return "#" + next;
+        }
+
+        function getDeptById(id) {
+            for (var i = 0; i < deptList.length; i++) {
+                if (String(deptList[i].id) === String(id)) return deptList[i];
+            }
+            return null;
+        }
+
+        function renderTable(list) {
+            var tbody = document.getElementById("deptTableBody");
+            if (!tbody) return;
+
+            if (!list || list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-3">暂无数据</td></tr>';
+                return;
+            }
+
+            var html = "";
+            list.forEach(function (item) {
+                var prefix = "";
+                for (var i = 0; i < item.level; i++) prefix += "&nbsp;&nbsp;&nbsp;&nbsp;";
+                if (item.level > -1 && item.level < 2) prefix += '<i class="bi bi-chevron-down dept-tree-prefix"></i>';
+
+                var toggleAction = item.status === "启用"
+                    ? '<button class="dept-op-btn dept-op-stop" data-action="toggle" data-id="' + item.id + '"><i class="bi bi-ban"></i>停用</button>'
+                    : '<button class="dept-op-btn dept-op-start" data-action="toggle" data-id="' + item.id + '"><i class="bi bi-check-lg"></i>启用</button>';
+
+                html += "<tr>" +
+                    "<td>" + prefix + escapeHtml(item.name) + "</td>" +
+                    "<td>" + escapeHtml(item.code) + "</td>" +
+                    "<td>" + escapeHtml(item.type) + "</td>" +
+                    "<td>" + escapeHtml(item.status) + "</td>" +
+                    "<td>" + escapeHtml(item.owner) + "</td>" +
+                    "<td>" + escapeHtml(item.phone) + "</td>" +
+                    "<td>" + escapeHtml(item.updateAt) + "</td>" +
+                    "<td>" +
+                    '<button class="dept-op-btn dept-op-edit" data-action="edit" data-id="' + item.id + '"><i class="bi bi-pencil"></i>编辑</button>' +
+                    '<button class="dept-op-btn dept-op-add" data-action="addChild" data-id="' + item.id + '"><i class="bi bi-plus-lg"></i>新增</button>' +
+                    toggleAction +
+                    "</td>" +
+                    "</tr>";
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        function openCreateModal(parentId) {
+            var parent = parentId ? getDeptById(parentId) : null;
+            document.getElementById("createParentName").textContent = parent ? parent.name : "总公司";
+            document.getElementById("createParentId").value = parent ? parent.id : "";
+            document.getElementById("createCodeInput").value = nextDeptCode();
+
+            document.getElementById("createName").value = "";
+            document.getElementById("createType").value = "";
+            document.getElementById("createOwner").value = "";
+            document.getElementById("createPhone").value = "";
+
+            createDeptForm.classList.remove("was-validated");
+            createDeptModal.show();
+        }
+
+        function openEditModal(id) {
+            var item = getDeptById(id);
+            if (!item) return;
+
+            var parent = item.parentId ? getDeptById(item.parentId) : null;
+            document.getElementById("editParentName").textContent = parent ? parent.name : "总公司";
+            document.getElementById("editCodeText").textContent = item.code;
+            document.getElementById("editId").value = item.id;
+            document.getElementById("editName").value = item.name;
+            document.getElementById("editType").value = item.type;
+            document.getElementById("editOwner").value = item.owner;
+            document.getElementById("editPhone").value = item.phone;
+
+            editDeptForm.classList.remove("was-validated");
+            editDeptModal.show();
+        }
+
+        function toggleDeptStatus(id) {
+            var item = getDeptById(id);
+            if (!item) return;
+            item.status = item.status === "启用" ? "停用" : "启用";
+            item.updateAt = nowTime();
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var tbody = document.getElementById("deptTableBody");
+            var deptSearchForm = document.getElementById("deptSearchForm");
+            var openCreateRootBtn = document.getElementById("openCreateRootBtn");
+
+            window.createDeptForm = document.getElementById("createDeptForm");
+            window.editDeptForm = document.getElementById("editDeptForm");
+
+            window.createDeptModal = new bootstrap.Modal(document.getElementById("createDeptModalEl"), { keyboard: false });
+            window.editDeptModal = new bootstrap.Modal(document.getElementById("editDeptModalEl"), { keyboard: false });
+
+            renderTable(deptList);
+
+            openCreateRootBtn.addEventListener("click", function () {
+                openCreateModal(null);
+            });
+
+            deptSearchForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                var name = document.getElementById("searchName").value.trim();
+                var type = document.getElementById("searchType").value.trim();
+                var status = document.getElementById("searchStatus").value.trim();
+
+                var list = deptList.filter(function (d) {
+                    var okName = !name || d.name.indexOf(name) > -1;
+                    var okType = !type || d.type === type;
+                    var okStatus = !status || d.status === status;
+                    return okName && okType && okStatus;
+                });
+
+                renderTable(list);
+            });
+
+            deptSearchForm.addEventListener("reset", function () {
+                setTimeout(function () {
+                    renderTable(deptList);
+                }, 0);
+            });
+
+            tbody.addEventListener("click", function (event) {
+                var actionEl = event.target.closest("button[data-action]");
+                if (!actionEl) return;
+
+                var action = actionEl.getAttribute("data-action");
+                var id = actionEl.getAttribute("data-id");
+
+                if (action === "edit") {
+                    openEditModal(id);
+                    return;
+                }
+
+                if (action === "addChild") {
+                    openCreateModal(id);
+                    return;
+                }
+
+                if (action === "toggle") {
+                    toggleDeptStatus(id);
+                    renderTable(deptList);
+                }
+            });
+
+            createDeptForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                if (!createDeptForm.checkValidity()) {
+                    createDeptForm.classList.add("was-validated");
+                    return;
+                }
+
+                var parentId = document.getElementById("createParentId").value;
+                var parent = parentId ? getDeptById(parentId) : null;
+
+                var newItem = {
+                    id: nextDeptId(),
+                    parentId: parent ? parent.id : null,
+                    level: parent ? parent.level + 1 : 0,
+                    name: document.getElementById("createName").value.trim(),
+                    code: document.getElementById("createCodeInput").value.trim(),
+                    type: document.getElementById("createType").value,
+                    status: "启用",
+                    owner: document.getElementById("createOwner").value.trim(),
+                    phone: document.getElementById("createPhone").value.trim(),
+                    updateAt: nowTime()
+                };
+
+                deptList.push(newItem);
+                createDeptModal.hide();
+                renderTable(deptList);
+            });
+
+            editDeptForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                if (!editDeptForm.checkValidity()) {
+                    editDeptForm.classList.add("was-validated");
+                    return;
+                }
+
+                var id = document.getElementById("editId").value;
+                var item = getDeptById(id);
+                if (!item) return;
+
+                item.name = document.getElementById("editName").value.trim();
+                item.type = document.getElementById("editType").value;
+                item.owner = document.getElementById("editOwner").value.trim();
+                item.phone = document.getElementById("editPhone").value.trim();
+                item.updateAt = nowTime();
+
+                editDeptModal.hide();
+                renderTable(deptList);
+            });
+        });
+    </script>
+</body>
+
+</html>

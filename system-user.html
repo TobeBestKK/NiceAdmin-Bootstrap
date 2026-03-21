@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>用户管理页-XX管理系统</title>
+
+  <!-- Vendor CSS -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
+  <link href="assets/vendor/quill/quill.snow.css" rel="stylesheet" />
+  <link href="assets/vendor/quill/quill.bubble.css" rel="stylesheet" />
+  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
+  <link href="assets/vendor/simple-datatables/style.css" rel="stylesheet" />
+  <link href="assets/vendor/gridjs/dist/theme/mermaid.min.css" rel="stylesheet" />
+
+  <!-- Template CSS -->
+  <link href="assets/css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+  <header id="header" class="header fixed-top d-flex align-items-center">
+    <div class="d-flex align-items-center w-100">
+      <div class="d-flex align-items-center">
+        <a href="index.html" class="logo d-flex align-items-center">
+          <img src="assets/img/logo.png" alt="logo" />
+          <span class="d-none d-lg-block">XX管理系统</span>
+        </a>
+        <i class="bi bi-list toggle-sidebar-btn ms-3"></i>
+      </div>
+
+      <nav class="header-nav ms-auto">
+        <ul class="d-flex align-items-center mb-0">
+          <li class="nav-item dropdown pe-3">
+            <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#">
+              <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle" />
+              <span class="d-none d-md-block ps-2">用户名</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+    <ul class="sidebar-nav" id="sidebar-nav">
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="index.html">
+          <i class="bi bi-grid"></i><span>主页</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-bs-target="#system-nav" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-menu-button-wide"></i><span>系统管理</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="system-nav" class="nav-content collapse show" data-bs-parent="#sidebar-nav">
+          <li>
+            <a href="system-user.html" class="active"><i class="bi bi-circle-fill"></i><span>用户管理</span></a>
+          </li>
+          <li>
+            <a href="system-role.html"><i class="bi bi-circle-fill"></i><span>角色管理</span></a>
+          </li>
+          <li>
+            <a href="system-dept.html"><i class="bi bi-circle-fill"></i><span>部门管理</span></a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+
+  <main id="main" class="main">
+    <div class="pagetitle">
+      <h1>用户管理</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">主页</a></li>
+          <li class="breadcrumb-item active">用户管理</li>
+        </ol>
+      </nav>
+    </div>
+    <!-- End Page Title -->
+
+    <!-- End #main -->
+
+    <!-- Begin 查询表单 -->
+    <form id="searchForm" class="row row-cols-lg-auto g-3 mb-3 align-items-center">
+      <div class="col-12">
+        <input type="text" class="form-control" placeholder="账号" name="username" />
+      </div>
+      <div class="col-12">
+        <input type="text" class="form-control" placeholder="姓名" name="name" />
+      </div>
+      <div class="col-12">
+        <input type="text" class="form-control" placeholder="联系电话" name="phone" />
+      </div>
+      <div class="col-12">
+        <select class="form-select" name="enableState">
+          <option selected value="">状态</option>
+          <option value="启用">启用</option>
+          <option value="停用">停用</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> 查询</button>
+        <button type="reset" class="btn btn-secondary"><i class="bi bi-arrow-repeat"></i> 重置</button>
+        <button id="createUserButton" type="button" class="btn btn-success"><i class="bi bi-plus"></i>
+          添加</button>
+      </div>
+    </form>
+    <!-- End 查询表单 -->
+
+    <!-- 数据表格 -->
+    <div id="dataTable"></div>
+
+    </section>
+  </main>
+  <!-- 操作成功消息提醒 -->
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="successToastEl" class="toast hide bg-success text-white" role="alert" aria-live="assertive"
+      aria-atomic="true">
+      <div class="toast-body" id="successToastMessage">successMessage</div>
+    </div>
+  </div>
+  <!-- 启用 | 停用用户的消息确认框 -->
+  <div class="toast-container position-fixed top-50 start-50 translate-middle">
+    <div id="toggleUserToastEl" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-body">
+        <span id="toggleUserToastMessage"></span>
+        <div class="row mt-1" id="toggleUserAlert"></div>
+        <div class="mt-2 pt-2 border-top">
+          <button id="confirmToggleUserBtn" type="button" class="btn btn-primary btn-sm">确认</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="toast">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 重置密码模态框 -->
+  <div class="modal fade" id="resetPwdModalEl" tabindex="-1" aria-hidden="true">
+    <form id="resetPwdForm" class="needs-validation" novalidate>
+      <input type="hidden" id="resetPwdUserId" />
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">重置密码</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row mb-3" id="resetPwdAlert"></div>
+            <div class="row mb-3">
+              <label for="inputPassword" class="col-sm-4 col-form-label">请输入新密码：</label>
+              <div class="col-sm-8">
+                <input type="password" class="form-control" id="inputPassword" name="password" required />
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="inputPasswordRepeat" class="col-sm-4 col-form-label">再次输入密码：</label>
+              <div class="col-sm-8">
+                <input type="password" class="form-control" id="inputPasswordRepeat" name="passwordRepeat" required />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+            <button type="submit" class="btn btn-primary">提交</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- 编辑用户信息模态框 -->
+  <div class="modal fade" id="editUserModalEl" tabindex="-1" aria-hidden="true">
+    <form id="editUserForm" class="needs-validation" novalidate>
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editUserModalTitle">编辑用户</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="row mb-3" id="editUserAlert"></div>
+
+            <div class="row mb-3">
+              <label class="col-sm-2 col-form-label text-end">账号</label>
+              <div class="col-sm-10">
+                <input type="text" class="form-control" name="username" required />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label class="col-sm-2 col-form-label text-end">状态</label>
+              <div class="col-sm-10">
+                <select class="form-select" name="enableState" required>
+                  <option value="启用">启用</option>
+                  <option value="停用">停用</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label class="col-sm-2 col-form-label text-end">姓名</label>
+              <div class="col-sm-10">
+                <input type="text" class="form-control" name="name" required />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label class="col-sm-2 col-form-label text-end">手机</label>
+              <div class="col-sm-10">
+                <input type="text" class="form-control" name="phone" required />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label class="col-sm-2 col-form-label text-end">邮箱</label>
+              <div class="col-sm-10">
+                <input type="email" class="form-control" name="email" required />
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="roleSelect" class="col-sm-2 col-form-label text-end">角色</label>
+              <div class="col-sm-10">
+                <select class="form-select" id="roleSelect" name="roleId" required></select>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label for="profileImage" class="col-sm-2 col-form-label text-end">头像</label>
+              <div class="col-sm-10">
+                <input class="d-none" name="avatar" />
+                <input type="file" class="d-none" id="avatarFileInput" accept=".jpeg, .jpg, .png" />
+                <img id="userAvatarImg" src="assets/img/user.png" alt="头像" height="120px" />
+                <div class="pt-2">
+                  <a id="uploadAvatarButton" href="#" class="btn btn-primary btn-sm" title="上传用户头像">
+                    <i class="bi bi-upload"></i>
+                  </a>
+                  <a id="removeAvatarButton" href="#" class="btn btn-danger btn-sm" title="移除用户头像">
+                    <i class="bi bi-trash"></i>
+                  </a>
+                </div>
+                <div class="row mb-3" id="uploadAvatarAlert"></div>
+              </div>
+            </div>
+
+            <!-- 密码框模板（默认隐藏） -->
+            <div id="passwordEdit" class="row mb-3 d-none">
+              <label class="col-sm-2 col-form-label text-end">密码</label>
+              <div class="col-sm-10">
+                <input type="password" class="form-control" name="password" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+            <button type="submit" class="btn btn-primary">保存</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; Copyright <strong><span>XX管理系统</span></strong>. All Rights Reserved
+    </div>
+    <div class="credits">
+      Designed by 2023030101023-刘康
+    </div>
+  </footer>
+  <!-- End Footer -->
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/gridjs/dist/gridjs.umd.js"></script>
+  <script src="assets/vendor/gridjs/I10n/dist/l10n.umd.js"></script>
+  <script src="assets/vendor/moment/moment.js"></script>
+  <script src="assets/js/main.js"></script>
+
+
+  <script>
+    function addQueryParam(baseUrl, query) {
+      if (!query) return baseUrl;
+      return baseUrl.indexOf("?") > -1 ? baseUrl + "&" + query : baseUrl + "?" + query;
+    }
+
+    function createAlert(container, message, type) {
+      if (!container) return;
+      container.innerHTML = `<div class="alert alert-${type || "danger"} mb-0">${message || "操作失败"}</div>`;
+    }
+
+    const url = "/api/rest/user";
+
+    // 本地示例数据（3条）
+    const localUsers = [
+      { id: 10001, username: "admin01", enableState: "启用", name: "张三", phone: "13800000001", email: "admin01@example.com", updateAt: "2026-03-18 09:30:12", roleId: "1", avatar: null },
+      { id: 10002, username: "test02", enableState: "停用", name: "李四", phone: "13800000002", email: "test02@example.com", updateAt: "2026-03-17 14:22:45", roleId: "2", avatar: null },
+      { id: 10003, username: "user03", enableState: "启用", name: "王五", phone: "13800000003", email: "user03@example.com", updateAt: "2026-03-16 20:08:30", roleId: "2", avatar: null },
+    ];
+    function toGridRows(list) {
+      return list.map((item) => [
+        item.id,
+        item.username,
+        item.enableState,
+        item.name,
+        item.phone,
+        item.email,
+        item.updateAt,
+      ]);
+    }
+
+    const columns = [
+      { id: "id", hidden: true },
+      { id: "username", name: "用户名" },
+      { id: "enableState", name: "状态" },
+      { id: "name", name: "姓名" },
+      { id: "phone", name: "手机" },
+      { id: "email", name: "邮箱" },
+      { id: "updateAt", name: "更新时间" },
+      {
+        name: "操作",
+        width: "25%",
+        formatter: (_, row) => {
+          const enabled = row.cells[2] && row.cells[2].data === "启用";
+          return gridjs.html(`
+          <button type="button" class="btn btn-sm btn-primary edit-user-btn">编辑</button>
+          <button type="button" class="btn btn-sm btn-warning reset-pwd-btn ms-1">
+            <i class="bi bi-lock"></i> 重置密码
+          </button>
+          <button type="button" class="btn btn-sm ${enabled ? "btn-danger" : "btn-success"} toggle-user-btn ms-1">
+            <i class="bi ${enabled ? "bi-x-lg" : "bi-check-lg"}"></i> ${enabled ? "停用" : "启用"}
+          </button>
+        `);
+        },
+      },
+    ];
+
+    const server = {
+      url,
+      then: (data) =>
+        (data.content || []).map((item) => [
+          item.id,
+          item.username,
+          item.enableState,
+          item.name,
+          item.phone,
+          item.email,
+          item.updateAt ? moment(item.updateAt).format("YYYY-MM-DD HH:mm:ss") : "",
+        ]),
+      total: (data) => data.totalElements || 0,
+    };
+
+    const pagination = {
+      limit: 10,
+      server: {
+        url: (prev, page, limit) => addQueryParam(prev, `size=${limit}&page=${page}`),
+      },
+    };
+
+    const options = {
+      columns,
+      pagination: { limit: 10 },
+      data: toGridRows(localUsers),
+      language: gridjs.l10n.cnCN,
+    };
+
+    window.onload = function () {
+      const grid = new gridjs.Grid(options);
+      grid.render(document.getElementById("dataTable"));
+
+      const successToastEl = document.getElementById("successToastEl");
+      const successToastMessage = document.getElementById("successToastMessage");
+      const successToast = new bootstrap.Toast(successToastEl, { autohide: true, delay: 2000 });
+
+      const toggleUserToastEl = document.getElementById("toggleUserToastEl");
+      const toggleUserToastMessage = document.getElementById("toggleUserToastMessage");
+      const toggleUserAlert = document.getElementById("toggleUserAlert");
+      const confirmToggleUserBtn = document.getElementById("confirmToggleUserBtn");
+      const toggleUserToast = new bootstrap.Toast(toggleUserToastEl, { autohide: false });
+
+      const createUserButton = document.getElementById("createUserButton");
+
+      const resetPwdModalEl = document.getElementById("resetPwdModalEl");
+      const resetPwdForm = document.getElementById("resetPwdForm");
+      const resetPwdAlert = document.getElementById("resetPwdAlert");
+      const resetPwdModal = new bootstrap.Modal(resetPwdModalEl, { keyboard: false });
+
+      const editUserModalEl = document.getElementById("editUserModalEl");
+      const editUserModal = new bootstrap.Modal(editUserModalEl, { keyboard: false });
+      const editUserForm = document.getElementById("editUserForm");
+      const editUserAlert = document.getElementById("editUserAlert");
+      const editUserModalTitle = document.getElementById("editUserModalTitle");
+      const passwordEdit = document.getElementById("passwordEdit");
+
+      let userId = null;
+
+      const searchForm = document.getElementById("searchForm");
+      searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData();
+        formData.set("username", (searchForm.username.value || "").trim());
+        formData.set("name", (searchForm.name.value || "").trim());
+        formData.set("phone", (searchForm.phone.value || "").trim());
+        formData.set("enableState", (searchForm.enableState.value || "").trim());
+
+        const searchParams = new URLSearchParams(formData);
+        options.server.url = addQueryParam(url, searchParams.toString());
+        grid.updateConfig(options).forceRender();
+      });
+
+      searchForm.addEventListener("reset", () => {
+        setTimeout(() => {
+          options.server.url = url;
+          grid.updateConfig(options).forceRender();
+        }, 0);
+      });
+
+      resetPwdModalEl.addEventListener("hidden.bs.modal", () => {
+        resetPwdForm.reset();
+        resetPwdForm.classList.remove("was-validated");
+        resetPwdAlert.innerHTML = "";
+      });
+
+      editUserModalEl.addEventListener("hidden.bs.modal", () => {
+        editUserForm.reset();
+        editUserForm.classList.remove("was-validated");
+        editUserAlert.innerHTML = "";
+
+        const passwordClone = editUserForm.querySelector("#passwordClone");
+        if (passwordClone) {
+          passwordClone.remove();
+        }
+      });
+
+      // 新增用户按钮
+      createUserButton.addEventListener("click", () => {
+        const passwordClone = passwordEdit.cloneNode(true);
+        passwordClone.id = "passwordClone";
+        passwordClone.classList.remove("d-none");
+        editUserForm.querySelectorAll("div.row.mb-3")[2].after(passwordClone);
+
+        userId = null;
+        editUserModalTitle.innerText = "新增用户";
+        editUserModal.show();
+      });
+
+      grid.on("cellClick", (...args) => {
+        const event = args[0];
+        const row = args[3];
+
+        if (!row || !row.cells) return;
+        userId = row.cells[0] ? row.cells[0].data : null;
+
+        if (event.target.classList.contains("edit-user-btn")) {
+          editUserModalTitle.innerText = "编辑用户";
+          editUserForm.username.value = row.cells[1] ? row.cells[1].data : "";
+          editUserForm.enableState.value = row.cells[2] ? row.cells[2].data : "启用";
+          editUserForm.name.value = row.cells[3] ? row.cells[3].data : "";
+          editUserForm.phone.value = row.cells[4] ? row.cells[4].data : "";
+          editUserForm.email.value = row.cells[5] ? row.cells[5].data : "";
+          editUserModal.show();
+          return;
+        }
+
+        if (event.target.classList.contains("reset-pwd-btn")) {
+          resetPwdModal.show();
+          return;
+        }
+
+        if (event.target.classList.contains("toggle-user-btn")) {
+          const message =
+            row.cells[2].data === "启用"
+              ? `请确认要"停用"用户${row.cells[1].data}`
+              : `请确认要"启用"用户${row.cells[1].data}`;
+          toggleUserToastMessage.innerText = message;
+          toggleUserAlert.innerHTML = "";
+          toggleUserToast.show();
+        }
+      });
+
+      confirmToggleUserBtn.addEventListener("click", () => {
+        if (!userId) {
+          createAlert(toggleUserAlert, "未找到用户ID", "danger");
+          return;
+        }
+
+        fetch(`/api/rest/user/${userId}/toggle`, { method: "PATCH" })
+          .then((resp) => {
+            if (resp.ok) {
+              toggleUserToast.hide();
+              successToastMessage.innerText = "切换用户状态成功";
+              successToast.show();
+              grid.updateConfig(options).forceRender();
+            } else {
+              resp.json().then((err) => createAlert(toggleUserAlert, err.message, "danger"));
+            }
+          })
+          .catch(() => createAlert(toggleUserAlert, "请求失败", "danger"));
+      });
+
+      resetPwdForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!resetPwdForm.checkValidity()) {
+          resetPwdForm.classList.add("was-validated");
+          return;
+        }
+        if (!userId) {
+          createAlert(resetPwdAlert, "未找到用户ID", "danger");
+          return;
+        }
+
+        const formData = new FormData();
+        formData.set("password", (resetPwdForm.password.value || "").trim());
+        formData.set("passwordRepeat", (resetPwdForm.passwordRepeat.value || "").trim());
+
+        fetch(`/api/rest/user/${userId}/update-password`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(formData)),
+        })
+          .then((resp) => {
+            if (resp.ok) {
+              resetPwdModal.hide();
+              successToastMessage.innerText = "重置密码成功";
+              successToast.show();
+              grid.updateConfig(options).forceRender();
+            } else {
+              resp.json().then((err) => createAlert(resetPwdAlert, err.message, "danger"));
+            }
+          })
+          .catch(() => createAlert(resetPwdAlert, "请求失败", "danger"));
+      });
+
+      // 编辑/新增用户提交
+      editUserForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!editUserForm.checkValidity()) {
+          editUserForm.classList.add("was-validated");
+          return;
+        }
+
+        const formData = new FormData(editUserForm);
+        const jsonStr = JSON.stringify(Object.fromEntries(formData));
+        const editUrl = userId ? `${url}/${userId}` : url;
+        const editMethod = userId ? "PATCH" : "POST";
+
+        fetch(editUrl, {
+          method: editMethod,
+          headers: { "Content-Type": "application/json" },
+          body: jsonStr,
+        })
+          .then((resp) => {
+            if (resp.ok) {
+              editUserModal.hide();
+              successToastMessage.innerText = userId ? "更新用户信息成功" : "创建用户成功";
+              successToast.show();
+              grid.updateConfig(options).forceRender();
+            } else {
+              resp.json().then((err) => createAlert(editUserAlert, err.message, "danger"));
+            }
+          })
+          .catch(() => createAlert(editUserAlert, "请求失败", "danger"));
+      });
+
+      const roleSelect = document.getElementById("roleSelect");
+      const avatarFileInput = document.getElementById("avatarFileInput");
+      const uploadAvatarButton = document.getElementById("uploadAvatarButton");
+      const removeAvatarButton = document.getElementById("removeAvatarButton");
+      const userAvatarImg = document.getElementById("userAvatarImg");
+      const uploadAvatarAlert = document.getElementById("uploadAvatarAlert");
+
+      // 本地角色示例（可替换为后端加载）
+      const localRoles = [
+        { id: "1", name: "管理员" },
+        { id: "2", name: "普通用户" },
+      ];
+      roleSelect.innerHTML = localRoles.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+
+      // 上传按钮
+      uploadAvatarButton.addEventListener("click", (event) => {
+        event.preventDefault();
+        avatarFileInput.click();
+      });
+
+      // 删除按钮
+      removeAvatarButton.addEventListener("click", (event) => {
+        event.preventDefault();
+        userAvatarImg.src = "assets/img/user.png";
+        editUserForm.avatar.value = null;
+        uploadAvatarAlert.innerHTML = "";
+      });
+
+      // 文件上传
+      avatarFileInput.addEventListener("change", (event) => {
+        const files = event.target.files;
+        if (!files || files.length === 0) return;
+
+        const file = files[0];
+        const allowedTypes = ["image/jpeg", "image/png"];
+        if (!allowedTypes.includes(file.type)) {
+          createAlert(uploadAvatarAlert, "请上传 jpg 或是 png 格式的图片", "danger");
+          return;
+        }
+
+        const maxSize = 1 * 1024 * 1024;
+        if (file.size > maxSize) {
+          createAlert(uploadAvatarAlert, "文件太大,请上传小于1M的图片", "danger");
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append("type", "头像");
+        formData.append("file", file);
+
+        fetch("/api/rest/attachment", {
+          method: "POST",
+          body: formData,
+        })
+          .then((resp) => {
+            if (!resp.ok) throw new Error("上传失败");
+            return resp.json();
+          })
+          .then((attachment) => {
+            userAvatarImg.src = attachment.url;
+            editUserForm.avatar.value = attachment.id;
+            uploadAvatarAlert.innerHTML = "";
+          })
+          .catch((err) => {
+            createAlert(uploadAvatarAlert, err.message, "danger");
+          });
+      });
+
+      editUserModalEl.addEventListener("hidden.bs.modal", () => {
+
+        userAvatarImg.src = "assets/img/user.png";
+        editUserForm.avatar.value = null;
+        avatarFileInput.value = "";
+        uploadAvatarAlert.innerHTML = "";
+      });
+
+      if (event.target.classList.contains("edit-user-btn") || event.target.classList.contains("update-user-btn")) {
+
+        const user = localUsers.find((u) => String(u.id) === String(userId)) || {};
+        editUserForm.roleId.value = user.roleId || (localRoles[0] ? localRoles[0].id : "");
+        editUserForm.avatar.value = user.avatar || "";
+
+        if (user.avatar) {
+          userAvatarImg.src = `/api/rest/attachment/${user.avatar}`;
+        } else {
+          userAvatarImg.src = "assets/img/user.png";
+        }
+
+        editUserModal.show();
+        return;
+      }
+
+    };
+  </script>
+
+</body>
+
+</html>
