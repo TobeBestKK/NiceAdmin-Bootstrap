@@ -1,164 +1,682 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="zh-CN">
 
 <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <title>角色管理页-XX管理系统</title>
+  <title>XX管理系统</title>
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
 
-    <!-- Favicons -->
-    <link href="assets/img/favicon.png" rel="icon" />
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/gridjs/dist/theme/mermaid.min.css" />
 
-    <!-- Vendor CSS Files -->
-    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
 
-    <!-- Template Main CSS File -->
-    <link href="assets/css/style.css" rel="stylesheet" />
 </head>
 
+
 <body>
-    <!-- ======= Header ======= -->
-    <header id="header" class="header fixed-top d-flex align-items-center">
-        <!--begin Logo -->
-        <div class="d-flex align-items-center justify-content-between">
-            <a href="index.html" class="logo d-flex align-items-center">
-                <img src="assets/img/logo.png" alt="" />
-                <span class="d-none d-lg-block">XX管理系统</span>
-            </a>
-            <i class="bi bi-list toggle-sidebar-btn"></i>
-        </div>
-        <!-- End Logo -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <img src="assets/img/logo.png" alt="">
+        <span class="d-none d-lg-block">XX管理系统</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
 
-        <nav class="header-nav ms-auto">
-            <ul class="d-flex align-items-center">
-                <!--Begin Profile Nav-->
-                <li class="nav-item dropdown pe-3">
-                    <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
-                        <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle" />
-                        <span class="d-none d-md-block dropdown-toggle ps-2">用户名</span> </a>
-
-                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
-                        <li class="dropdown-header">
-                            <h6>部门名称</h6>
-                            <span>角色名称</span>
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider" />
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
-                                <i class="bi bi-gear"></i>
-                                <span>用户设置</span>
-                            </a>
-                        </li>
-                        <li>
-                            <hr class="dropdown-divider" />
-                        </li>
-                        <li>
-                            <a class="dropdown-item d-flex align-items-center" href="#">
-                                <i class="bi bi-box-arrow-right"></i>
-                                <span>注销</span>
-                            </a>
-                        </li>
-                    </ul>
-                    <!-- End Profile Dropdown Items -->
-                </li>
-                <!-- End Profile Nav -->
-            </ul>
-        </nav>
-        <!-- End Icons Navigation -->
-    </header>
-    <!-- End Header -->
-
-    <!-- ======= Sidebar ======= -->
-    <aside id="sidebar" class="sidebar">
-        <ul class="sidebar-nav" id="sidebar-nav">
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="index.html">
-                    <i class="bi bi-grid"></i>
-                    <span>主页</span>
-                </a>
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+        <li class="nav-item dropdown pe-3">
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle">
+            <span class="d-none d-md-block dropdown-toggle ps-2">用户名</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6>Kevin Anderson</h6>
+              <span>Web Designer</span>
             </li>
-            <!-- End Dashboard Nav -->
-
-            <li class="nav-item">
-                <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
-                    <i class="bi bi-menu-button-wide"></i><span>系统管理</span><i class="bi bi-chevron-down ms-auto"></i>
-                </a>
-                <ul id="components-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
-                    <li>
-                        <a href="system-user.html">
-                            <i class="bi bi-circle"></i><span>用户管理</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="system-role.html" class="active">
-                            <i class="bi bi-circle"></i><span>角色管理</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="system-dept.html">
-                            <i class="bi bi-circle"></i><span>部门管理</span>
-                        </a>
-                    </li>
-
+            <li>
+              <hr class="dropdown-divider">
             </li>
-            <!-- End Components Nav -->
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                <i class="bi bi-person"></i>
+                <span>个人资料</span>
+              </a>
+            </li>
 
-            <!-- <li class="nav-item">
-                <a class="nav-link" href="pages-blank.html">
-                    <i class="bi bi-file-earmark"></i>
-                    <span>空白模板页</span>
-                </a>
-            </li> -->
-            <!-- End Blank Page Nav -->
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="pages-faq.html">
+                <i class="bi bi-question-circle"></i>
+                <span>帮助</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="#">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>注销</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <!-- ====== Sidebar ====== -->
+  <aside id="sidebar" class="sidebar">
+    <ul class="sidebar-nav" id="sidebar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="index.html">
+          <i class="bi bi-grid"></i>
+          <span>主页</span>
+        </a>
+      </li>
+      <!-- End Dashboard Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-menu-button-wide"></i><span>系统管理</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="components-nav" class="nav-content" data-bs-parent="#sidebar-nav">
+          <li>
+            <a href="system-user.html"> <i class="bi bi-circle"></i><span>用户管理</span> </a>
+          </li>
+          <li>
+            <a href="system-role.html" class="active"> <i class="bi bi-circle"></i><span>角色管理</span> </a>
+          </li>
+          <li>
+            <a href="system-dept.html"> <i class="bi bi-circle"></i><span>部门管理</span> </a>
+          </li>
         </ul>
-    </aside>
-    <!-- End Sidebar-->
+      </li>
+      <!-- End Components Nav -->
 
-    <main id="main" class="main">
-        <div class="pagetitle">
-            <h1>角色管理</h1>
-            <nav>
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="index.html">主页</a></li>
-                    <li class="breadcrumb-item active">角色管理</li>
-                </ol>
-            </nav>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="blank.html">
+          <i class="bi bi-file-earmark"></i>
+          <span>空白模板页</span>
+        </a>
+      </li>
+      <!-- End Blank Page Nav -->
+    </ul>
+  </aside>
+  <!-- End Sidebar-->
+  <main id="main" class="main">
+    <div class="pagetitle">
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">主页</a></li>
+          <li class="breadcrumb-item">系统管理</li>
+          <li class="breadcrumb-item active">角色管理</li>
+        </ol>
+      </nav>
+    </div>
+    <!-- End Page Title -->
+
+    <section class="section">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title d-none">角色列表</h5>
+
+              <!-- Begin 查询表单 -->
+              <form id="searchForm" class="row g-3 mb-3 mt-1 align-items-center">
+                <div class="col-auto">
+                  <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted">名称:</span>
+                    <input type="text" class="form-control border-start-0" placeholder="请输入" name="rolename">
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted">类型:</span>
+                    <select class="form-select border-start-0" name="type">
+                      <option selected value="">请选择</option>
+                      <option value="系统类型">系统类型</option>
+                      <option value="自定义类型">自定义类型</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted">启用状态:</span>
+                    <select class="form-select border-start-0" name="enableState">
+                      <option selected value="">请选择</option>
+                      <option value="启用">启用</option>
+                      <option value="停用">停用</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <button type="submit" class="btn btn-primary px-4">查询</button>
+                  <button type="reset" class="btn btn-outline-secondary px-4 me-2">重置</button>
+                  <a href="#" class="text-primary text-decoration-none" style="font-size: 0.9rem;">收起 <i
+                      class="bi bi-chevron-up"></i></a>
+                </div>
+
+                <div class="w-100 m-0"></div> <!-- 换行 -->
+
+                <div class="col-auto mt-2">
+                  <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted">数据范围:</span>
+                    <select class="form-select border-start-0" name="dataScope">
+                      <option selected value="">请选择</option>
+                      <option value="全局">全局</option>
+                      <option value="部门">部门</option>
+                      <option value="个人">个人</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-auto mt-2">
+                  <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted">部门类型:</span>
+                    <select class="form-select border-start-0" name="deptType">
+                      <option selected value="">请选择</option>
+                      <option value="分公司">分公司</option>
+                      <option value="业务部门">业务部门</option>
+                    </select>
+                  </div>
+                </div>
+              </form>
+              <!-- End 查询表单 -->
+
+              <div class="mt-4 mb-3 border-top pt-3">
+                <button id="createRoleButton" type="button" class="btn btn-primary"
+                  style="background-color:#1e90ff;">新增</button>
+              </div>
+
+              <!-- 数据表格 -->
+              <div id="dataTable"></div>
+            </div>
+          </div>
         </div>
-        <!-- End Page Title -->
-    </main>
-    <!-- End #main -->
+      </div>
+    </section>
+  </main>
+  <!-- End #main -->
 
-    <!-- ======= Footer ======= -->
-    <footer id="footer" class="footer">
-        <div class="copyright">
-            &copy; Copyright <strong><span>XX管理系统</span></strong>. All Rights Reserved
+  <!-- 角色新增/编辑模态框 -->
+  <div class="modal fade" id="roleModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content border-0 shadow">
+        <form id="roleForm" class="needs-validation" novalidate>
+          <div class="modal-header border-bottom">
+            <h5 class="modal-title fw-bold" id="roleModalTitle" style="font-size: 1.1rem;">角色新增</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body px-5 py-4" style="max-height: 70vh; overflow-y: auto;">
+            <input type="hidden" id="roleId" name="id" />
+
+            <div class="row mb-4 align-items-center">
+              <div class="col-sm-6 d-flex align-items-center">
+                <label class="form-label me-3 mb-0" style="width: 80px; text-align: right;"><span
+                    class="text-danger">*</span>名称:</label>
+                <div class="flex-grow-1">
+                  <input type="text" class="form-control" id="roleName" name="name" placeholder="请输入" required />
+                </div>
+              </div>
+              <div class="col-sm-6 d-flex align-items-center">
+                <label class="form-label me-3 mb-0" style="width: 80px; text-align: right;"><span
+                    class="text-danger">*</span>数据范围:</label>
+                <div class="flex-grow-1">
+                  <select class="form-select" id="roleDataScope" name="dataScope" required>
+                    <option value="" disabled selected>请选择</option>
+                    <option value="全局">全局</option>
+                    <option value="部门">部门</option>
+                    <option value="个人">个人</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-4 align-items-center">
+              <div class="col-sm-6 d-flex align-items-center">
+                <label class="form-label me-3 mb-0" style="width: 80px; text-align: right;"><span
+                    class="text-danger">*</span>部门类型:</label>
+                <div class="flex-grow-1">
+                  <select class="form-select" id="roleDeptType" name="deptType" required>
+                    <option value="" disabled selected>请选择</option>
+                    <option value="分公司">分公司</option>
+                    <option value="业务部门">业务部门</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-sm-6 d-flex align-items-center">
+                <label class="form-label me-3 mb-0" style="width: 80px; text-align: right;">备注:</label>
+                <div class="flex-grow-1">
+                  <input type="text" class="form-control" id="roleRemark" name="remark" placeholder="请输入" />
+                </div>
+              </div>
+            </div>
+
+            <hr class="my-4 text-muted">
+
+            <!-- 权限管理矩阵 -->
+            <div class="row g-4">
+              <!-- 用户管理 -->
+              <div class="col-md-4">
+                <div class="card h-100 border rounded-1">
+                  <div
+                    class="card-header bg-white d-flex justify-content-between align-items-center border-bottom-0 pt-3 pb-0">
+                    <span class="fw-bold fs-6">用户管理</span>
+                    <div class="form-check m-0">
+                      <input class="form-check-input" type="checkbox" id="userSelectAll">
+                      <label class="form-check-label text-muted" for="userSelectAll"
+                        style="font-size: 0.9rem;">全选</label>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="row g-2">
+                      <div class="col-6">
+                        <div class="form-check">
+                          <input class="form-check-input user-perm-cb" type="checkbox" value="add" id="p1">
+                          <label class="form-check-label text-muted" for="p1" style="font-size: 0.9rem;">账户新增</label>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="form-check">
+                          <input class="form-check-input user-perm-cb" type="checkbox" value="edit" id="p2">
+                          <label class="form-check-label text-muted" for="p2" style="font-size: 0.9rem;">账户编辑</label>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="form-check">
+                          <input class="form-check-input user-perm-cb" type="checkbox" value="stop" id="p3">
+                          <label class="form-check-label text-muted" for="p3" style="font-size: 0.9rem;">账户停用</label>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="form-check">
+                          <input class="form-check-input user-perm-cb" type="checkbox" value="query" id="p4">
+                          <label class="form-check-label text-muted" for="p4" style="font-size: 0.9rem;">账户查询</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 其它模块占位 -->
+              <div class="col-md-4">
+                <div class="card h-100 border rounded-1 d-flex align-items-center justify-content-center text-muted"
+                  style="min-height: 120px; position:relative;">
+                  <svg width="100%" height="100%" style="position:absolute; top:0; left:0;">
+                    <line x1="0" y1="0" x2="100%" y2="100%" stroke="#dee2e6" stroke-width="1"></line>
+                    <line x1="100%" y1="0" x2="0" y2="100%" stroke="#dee2e6" stroke-width="1"></line>
+                  </svg>
+                  <span style="position:relative; z-index:1;">XX模块权限管理</span>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100 border rounded-1 d-flex align-items-center justify-content-center text-muted"
+                  style="min-height: 120px; position:relative;">
+                  <svg width="100%" height="100%" style="position:absolute; top:0; left:0;">
+                    <line x1="0" y1="0" x2="100%" y2="100%" stroke="#dee2e6" stroke-width="1"></line>
+                    <line x1="100%" y1="0" x2="0" y2="100%" stroke="#dee2e6" stroke-width="1"></line>
+                  </svg>
+                  <span style="position:relative; z-index:1;">XX模块权限管理</span>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100 border rounded-1 d-flex align-items-center justify-content-center text-muted"
+                  style="min-height: 120px; position:relative;">
+                  <svg width="100%" height="100%" style="position:absolute; top:0; left:0;">
+                    <line x1="0" y1="0" x2="100%" y2="100%" stroke="#dee2e6" stroke-width="1"></line>
+                    <line x1="100%" y1="0" x2="0" y2="100%" stroke="#dee2e6" stroke-width="1"></line>
+                  </svg>
+                  <span style="position:relative; z-index:1;">XX模块权限管理</span>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100 border rounded-1 d-flex align-items-center justify-content-center text-muted"
+                  style="min-height: 120px; position:relative;">
+                  <svg width="100%" height="100%" style="position:absolute; top:0; left:0;">
+                    <line x1="0" y1="0" x2="100%" y2="100%" stroke="#dee2e6" stroke-width="1"></line>
+                    <line x1="100%" y1="0" x2="0" y2="100%" stroke="#dee2e6" stroke-width="1"></line>
+                  </svg>
+                  <span style="position:relative; z-index:1;">XX模块权限管理</span>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100 border rounded-1 d-flex align-items-center justify-content-center text-muted"
+                  style="min-height: 120px; position:relative;">
+                  <svg width="100%" height="100%" style="position:absolute; top:0; left:0;">
+                    <line x1="0" y1="0" x2="100%" y2="100%" stroke="#dee2e6" stroke-width="1"></line>
+                    <line x1="100%" y1="0" x2="0" y2="100%" stroke="#dee2e6" stroke-width="1"></line>
+                  </svg>
+                  <span style="position:relative; z-index:1;">XX模块权限管理</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+          <div class="modal-footer pb-4 pe-5 border-0">
+            <button type="button" class="btn btn-outline-secondary px-4 bg-white text-dark" data-bs-dismiss="modal">取
+              消</button>
+            <button type="submit" class="btn btn-primary px-4 ms-3 border-0" style="background-color:#1e90ff;">确
+              定</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 角色切换确认模态框 -->
+  <div class="modal fade" id="toggleRoleModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+      <div class="modal-content shadow border-0">
+        <div class="modal-body p-4">
+          <div class="d-flex align-items-center mt-2 mb-3">
+            <i class="bi bi-check-circle-fill text-success" style="font-size: 1.5rem; margin-right: 0.5rem;"
+              id="toggleIcon"></i>
+            <h5 class="fw-bold mb-0" style="font-size: 1.15rem;" id="toggleTitle">确认要启用这个角色吗？</h5>
+          </div>
+          <div class="mb-4 text-muted ms-4 ps-2">
+            角色名称:<span id="toggleRoleNameDisplay" class="text-dark">业务经理</span>
+          </div>
+          <div class="d-flex justify-content-end mt-2">
+            <button type="button" class="btn btn-outline-secondary px-4 bg-white text-dark" data-bs-dismiss="modal">取
+              消</button>
+            <button type="button" class="btn btn-primary px-4 ms-2 border-0" id="confirmToggleBtn"
+              style="background-color:#1e90ff;">确 定</button>
+          </div>
         </div>
-        <div class="credits">
-            Designed by 2023030101023-刘康
-        </div>
-    </footer>
-    <!-- End Footer -->
+      </div>
+    </div>
+  </div>
 
-    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
-            class="bi bi-arrow-up-short"></i></a>
+  <!-- 操作消息提醒 -->
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+    <div id="toastEl" class="toast hide text-white" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-body" id="toastMessage">操作成功</div>
+    </div>
+  </div>
 
-    <!-- Vendor JS Files -->
-    <script src="assets/vendor/apexcharts/apexcharts.min.js"></script>
-    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/vendor/chart.js/chart.umd.js"></script>
-    <script src="assets/vendor/echarts/echarts.min.js"></script>
-    <script src="assets/vendor/quill/quill.js"></script>
-    <script src="assets/vendor/simple-datatables/simple-datatables.js"></script>
-    <script src="assets/vendor/tinymce/tinymce.min.js"></script>
-    <script src="assets/vendor/php-email-form/validate.js"></script>
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; Copyright <strong><span>XX管理系统</span></strong>. All Rights Reserved
+    </div>
+    <div class="credits">Designed by 2023030101023-刘康</div>
+  </footer>
+  <!-- End Footer -->
 
-    <!-- Template Main JS File -->
-    <script src="assets/js/main.js"></script>
+  <!-- Vendor JS File -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.min.js"></script>
+  <script src="assets/vendor/gridjs/dist/gridjs.umd.js"></script>
+  <script src="assets/vendor/gridjs/I10n/dist/l10n.umd.js"></script>
+  <script src="assets/vendor/moment/moment.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    const roleUrl = "/api/rest/role/all";
+    let allRoles = [];
+
+    let grid;
+
+    const columns = [
+      { id: "name", name: "名称" },
+      { id: "type", name: "类型" },
+      { id: "dataScope", name: "数据范围" },
+      { id: "deptType", name: "部门类型" },
+      { id: "enableState", name: "状态" },
+      { id: "remark", name: "备注" },
+      { id: "updateAt", name: "更新时间" },
+      {
+        name: "操作",
+        width: "20%",
+        formatter: (_, row) => {
+          const roleId = row.cells[8].data; // We'll append id at the end
+          const state = row.cells[4].data;
+          return gridjs.html(`
+            <a href="#" class="text-primary text-decoration-none me-2 edit-role-btn" data-id="${roleId}">
+              <i class="bi bi-pencil"></i> 编辑
+            </a>
+            ${state === "启用"
+              ? `<a href="#" class="text-danger text-decoration-none toggle-role-btn" data-id="${roleId}" data-target="停用">
+                   <i class="bi bi-x-circle"></i> 停用
+                 </a>`
+              : `<a href="#" class="text-success text-decoration-none toggle-role-btn" data-id="${roleId}" data-target="启用">
+                   <i class="bi bi-check-circle"></i> 启用
+                 </a>`
+            }
+          `);
+        }
+      },
+      { id: "id", hidden: true }
+    ];
+
+    function mapDataForGrid(data) {
+      return data.map(item => [
+        item.name,
+        item.type,
+        item.dataScope,
+        item.deptType,
+        item.enableState,
+        item.remark,
+        item.updateAt,
+        null,
+        item.id
+      ]);
+    }
+
+    function initTable() {
+      grid = new gridjs.Grid({
+        columns: columns,
+        data: mapDataForGrid(allRoles),
+        pagination: { limit: 10 },
+        sort: false,
+        language: gridjs.l10n.zhCN,
+        className: {
+          table: 'table table-hover table-striped'
+        }
+      }).render(document.getElementById("dataTable"));
+    }
+
+    async function loadRoles() {
+      try {
+        const resp = await fetch(roleUrl);
+        if (!resp.ok) {
+          throw new Error(`load roles failed: ${resp.status}`);
+        }
+        const data = await resp.json();
+        const list = Array.isArray(data) ? data : (data?.content || []);
+        allRoles = list.map((item) => ({
+          ...item,
+          updateAt: item.updateAt ? moment(item.updateAt).format("YYYY-MM-DD HH:mm:ss") : ""
+        }));
+      } catch (err) {
+        allRoles = [];
+        showToast("加载角色数据失败", true);
+      }
+    }
+
+    const searchForm = document.getElementById("searchForm");
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const formData = new FormData(searchForm);
+      const qName = formData.get("rolename")?.trim();
+      const qType = formData.get("type")?.trim();
+      const qState = formData.get("enableState")?.trim();
+      const qScope = formData.get("dataScope")?.trim();
+      const qDept = formData.get("deptType")?.trim();
+
+      const filtered = allRoles.filter(role => {
+        if (qName && !role.name.includes(qName)) return false;
+        if (qType && role.type !== qType) return false;
+        if (qState && role.enableState !== qState) return false;
+        if (qScope && role.dataScope !== qScope) return false;
+        if (qDept && role.deptType !== qDept) return false;
+        return true;
+      });
+
+      grid.updateConfig({ data: mapDataForGrid(filtered) }).forceRender();
+    });
+
+    searchForm.addEventListener("reset", () => {
+      setTimeout(() => grid.updateConfig({ data: mapDataForGrid(allRoles) }).forceRender(), 0);
+    });
+
+    // Modals
+    const roleModalEl = document.getElementById("roleModal");
+    const roleModal = new bootstrap.Modal(roleModalEl);
+    const roleForm = document.getElementById("roleForm");
+
+    const toggleRoleModalEl = document.getElementById("toggleRoleModal");
+    const toggleRoleModal = new bootstrap.Modal(toggleRoleModalEl);
+
+    // Toasts
+    const toastEl = document.getElementById("toastEl");
+    const toastMessage = document.getElementById("toastMessage");
+    const toast = new bootstrap.Toast(toastEl);
+    function showToast(msg, isError = false) {
+      toastEl.classList.remove('bg-success', 'bg-danger');
+      toastEl.classList.add(isError ? 'bg-danger' : 'bg-success');
+      toastMessage.textContent = msg;
+      toast.show();
+    }
+
+    // Modal Inputs
+    const roleIdInput = document.getElementById("roleId");
+    const roleNameInput = document.getElementById("roleName");
+    const roleDataScopeInput = document.getElementById("roleDataScope");
+    const roleDeptTypeInput = document.getElementById("roleDeptType");
+    const roleRemarkInput = document.getElementById("roleRemark");
+    const userSelectAll = document.getElementById("userSelectAll");
+    const userPermCbs = document.querySelectorAll(".user-perm-cb");
+
+    document.getElementById("createRoleButton").addEventListener("click", () => {
+      roleForm.reset();
+      roleForm.classList.remove("was-validated");
+      document.getElementById("roleModalTitle").textContent = "角色新增";
+      roleIdInput.value = "";
+      roleModal.show();
+    });
+
+    // Checkbox logic
+    userSelectAll.addEventListener("change", (e) => {
+      const checked = e.target.checked;
+      userPermCbs.forEach(cb => cb.checked = checked);
+    });
+
+    userPermCbs.forEach(cb => {
+      cb.addEventListener("change", () => {
+        const allChecked = Array.from(userPermCbs).every(c => c.checked);
+        userSelectAll.checked = allChecked;
+      });
+    });
+
+    document.getElementById("dataTable").addEventListener("click", (e) => {
+      const actionBtn = e.target.closest("a");
+      if (!actionBtn) return;
+      e.preventDefault();
+
+      const roleId = actionBtn.dataset.id;
+      const role = allRoles.find(r => String(r.id) === String(roleId));
+      if (!role) return;
+
+      if (actionBtn.classList.contains("edit-role-btn")) {
+        roleForm.reset();
+        roleForm.classList.remove("was-validated");
+        document.getElementById("roleModalTitle").textContent = "角色编辑";
+
+        roleIdInput.value = role.id;
+        roleNameInput.value = role.name;
+        roleDataScopeInput.value = role.dataScope;
+        roleDeptTypeInput.value = role.deptType;
+        roleRemarkInput.value = role.remark;
+
+        // mock random selected checkboxes for edit mode
+        const checks = [true, false];
+        userPermCbs.forEach(cb => cb.checked = checks[Math.floor(Math.random() * checks.length)]);
+        userSelectAll.checked = Array.from(userPermCbs).every(c => c.checked);
+
+        roleModal.show();
+      }
+
+      if (actionBtn.classList.contains("toggle-role-btn")) {
+        const targetState = actionBtn.dataset.target; // "启用" or "停用"
+        document.getElementById("toggleRoleNameDisplay").textContent = role.name;
+        document.getElementById("toggleTitle").textContent = `确认要${targetState}这个角色吗？`;
+
+        const icon = document.getElementById("toggleIcon");
+        if (targetState === "启用") {
+          icon.className = "bi bi-check-circle-fill text-success";
+        } else {
+          icon.className = "bi bi-x-circle-fill text-danger";
+        }
+
+        // Cache role to process later
+        document.getElementById("confirmToggleBtn").onclick = () => {
+          role.enableState = targetState;
+          showToast(`角色已${targetState}`);
+          grid.updateConfig({ data: mapDataForGrid(allRoles) }).forceRender();
+          toggleRoleModal.hide();
+        };
+
+        toggleRoleModal.show();
+      }
+    });
+
+    roleForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!roleForm.checkValidity()) {
+        e.stopPropagation();
+        roleForm.classList.add('was-validated');
+        return;
+      }
+
+      const id = roleIdInput.value;
+      const name = roleNameInput.value;
+      const dataScope = roleDataScopeInput.value;
+      const deptType = roleDeptTypeInput.value;
+      const remark = roleRemarkInput.value;
+
+      if (id) {
+        // Edit
+        const role = allRoles.find(r => String(r.id) === String(id));
+        if (role) {
+          role.name = name;
+          role.dataScope = dataScope;
+          role.deptType = deptType;
+          role.remark = remark;
+          role.updateAt = moment().format("YYYY-MM-DD HH:mm:ss");
+        }
+        showToast("编辑成功");
+      } else {
+        // Add
+        allRoles.push({
+          id: Date.now(),
+          name,
+          type: "自定义类型",
+          dataScope,
+          deptType,
+          enableState: "启用",
+          remark,
+          updateAt: moment().format("YYYY-MM-DD HH:mm:ss")
+        });
+        showToast("新增成功");
+      }
+
+      roleModal.hide();
+      grid.updateConfig({ data: mapDataForGrid(allRoles) }).forceRender();
+    });
+
+    loadRoles().then(() => {
+      initTable();
+    });
+  </script>
+
 </body>
 
 </html>

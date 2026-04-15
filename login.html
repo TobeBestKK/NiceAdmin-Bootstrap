@@ -1,166 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-
-    <title>Pages / Login - NiceAdmin Bootstrap Template</title>
-    <meta content="" name="description" />
-    <meta content="" name="keywords" />
-
+    <title>用户登录页-XX管理系统</title>
     <!-- Favicons -->
     <link href="assets/img/favicon.png" rel="icon" />
-    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
-      rel="stylesheet"
-    />
-    <!-- 引入第三方库 包括: 数据表格gridjs和时间处理moment -->
-    <link rel="stylesheet" href="assets/vendor/gridjs/dist/theme/mermaid.min.css" />
-
-    <script src="assets/vendor/gridjs/dist/gridjs.umd.js"></script>
-    <script src="assets/vendor/gridjs/I1en/dist/l1en.umd.js"></script>
-    <script src="assets/vendor/moment/moment.js"></script>
-
     <!-- Vendor CSS Files -->
     <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
     <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
-    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
-    <link href="assets/vendor/quill/quill.snow.css" rel="stylesheet" />
-    <link href="assets/vendor/quill/quill.bubble.css" rel="stylesheet" />
-    <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
-    <link href="assets/vendor/simple-datatables/style.css" rel="stylesheet" />
-
     <!-- Template Main CSS File -->
     <link href="assets/css/style.css" rel="stylesheet" />
-  </head>
+</head>
 
-  <body>
+<body>
     <main>
-      <div class="container">
-        <section
-          class="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4"
-        >
-          <div class="container">
-            <div class="row justify-content-center">
-              <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center">
-                <div class="d-flex justify-content-center py-4">
-                  <a href="index.html" class="logo d-flex align-items-center w-auto">
-                    <img src="assets/img/logo.png" alt="" />
-                    <span class="d-none d-lg-block">XX管理系统</span>
-                  </a>
-                </div>
-                <!-- End Logo -->
-
-                <div class="card mb-3">
-                  <div class="card-body">
-                    <div class="pt-4 pb-2">
-                      <h5 class="card-title text-center pb-0 fs-4">账号密码登录</h5>
-                      <p class="text-center small">输入用户名和密码</p>
+        <div class="container">
+            <section
+                class="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center">
+                            <div class="d-flex justify-content-center py-4">
+                                <a href="index.html" class="logo d-flex align-items-center w-auto">
+                                    <img src="assets/img/logo.png" alt="" />
+                                    <span class="d-none d-lg-block">XX管理系统</span>
+                                </a>
+                            </div>
+                            <!-- End Logo -->
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <div class="pt-4 pb-2">
+                                        <h5 class="card-title text-center pb-0 fs-4">登录您的账号</h5>
+                                        <p class="text-center small">输入您的用户名和密码</p>
+                                    </div>
+                                    <form id="loginForm" class="row g-3 needs-validation" novalidate>
+                                        <div class="col-12">
+                                            <label for="yourUsername" class="form-label">用户名</label>
+                                            <div class="input-group has-validation">
+                                                <input type="text" name="username" class="form-control"
+                                                    id="yourUsername" required />
+                                                <div class="invalid-feedback">请输入您的用户名。</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="yourPassword" class="form-label">密码</label>
+                                            <input type="password" name="password" class="form-control"
+                                                id="yourPassword" required />
+                                            <div class="invalid-feedback">请输入您的密码！</div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="remember-me"
+                                                    value="true" id="rememberMe" />
+                                                <label class="form-check-label" for="rememberMe">记住我</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <button class="btn btn-primary w-100" type="submit">登录</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="credits">Designed by 2023030101023-刘康</div>
+                        </div>
                     </div>
-
-                    <form id="loginForm" class="row g-3 needs-validation" novalidate>
-                      <div class="col-12">
-                        <label for="yourUsername" class="form-label">用户名</label>
-                        <div class="input-group has-validation">
-                          <input type="text" name="username" class="form-control" id="yourUsername" required />
-                          <div class="invalid-feedback">请输入你的用户名</div>
-                        </div>
-                      </div>
-
-                      <div class="col-12">
-                        <label for="yourPassword" class="form-label">密码</label>
-                        <input type="password" name="password" class="form-control" id="yourPassword" required />
-                        <div class="invalid-feedback">请输入你的密码</div>
-                      </div>
-
-                      <div class="col-12">
-                        <div class="form-check">
-                          <input
-                            class="form-check-input"
-                            type="checkbox"
-                            name="remember"
-                            value="true"
-                            id="rememberMe"
-                          />
-                          <label class="form-check-label" for="rememberMe">记住我</label>
-                        </div>
-                      </div>
-                      <div class="col-12">
-                        <button class="btn btn-primary w-100" type="submit">登录</button>
-                      </div>
-                      <div class="col-12">
-                        <p class="small mb-0">没有账号? <a href="pages-register.html">注册</a></p>
-                      </div>
-                    </form>
-                  </div>
                 </div>
-
-                <div class="credits">Designed by 2023030101023-刘康</div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+            </section>
+        </div>
     </main>
-    <!-- End #main -->
-
-    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"
-      ><i class="bi bi-arrow-up-short"></i
-    ></a>
-
+    <!-- End Main -->
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center">
+        <i class="bi bi-arrow-up-short"></i>
+    </a>
     <!-- Vendor JS Files -->
-    <script src="assets/vendor/apexcharts/apexcharts.min.js"></script>
     <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/vendor/chart.js/chart.umd.js"></script>
-    <script src="assets/vendor/echarts/echarts.min.js"></script>
-    <script src="assets/vendor/quill/quill.js"></script>
-    <script src="assets/vendor/simple-datatables/simple-datatables.js"></script>
-    <script src="assets/vendor/tinymce/tinymce.min.js"></script>
-    <script src="assets/vendor/php-email-form/validate.js"></script>
-
-    <script>
-      // 获取页面中的登录表单元素（通过ID选择器）
-      const loginForm = document.getElementById("loginForm");
-
-      // 为登录表单添加提交事件监听器
-      loginForm.addEventListener("submit", (event) => {
-        // 阻止表单的默认提交行为（避免页面刷新，实现异步提交）
-        event.preventDefault();
-
-        // 检查表单内置验证规则是否全部通过（如必填项、格式验证等）
-        if (loginForm.checkValidity()) {
-          // 使用fetch API异步提交登录表单数据到后端登录接口
-          fetch("/api/rest/user/login", {
-            // 请求方法: POST（提交数据常用）
-            method: "POST",
-            // 请求体: 将表单数据封装为FormData格式（自动处理表单字段，兼容文件等数据）
-            body: new FormData(loginForm),
-          })
-            // 处理接口返回的响应
-            .then((resp) => {
-              // 判断响应状态是否成功（HTTP状态码在200-299之间）
-              if (resp.ok) {
-                // 登录成功后跳转到首页
-                window.location.href = "index.html";
-              }
-            })
-            // 捕获请求过程中的异常（如网络错误、接口报错等）
-            .catch((err) => {
-              // 在控制台打印错误信息，便于调试
-              console.error("Error:", err);
-            });
-        } else {
-          // 表单验证不通过时，添加样式类（通常用于显示验证失败提示）
-          loginForm.classList.add("was-validated");
-        }
-      });
-    </script>
-
     <!-- Template Main JS File -->
     <script src="assets/js/main.js"></script>
-  </body>
+    <!-- 自定义代码 -->
+    <script>
+        // 获取页面中的登录表单元素（通过ID选择器）
+        const loginForm = document.getElementById("loginForm");
+
+        // 为登录表单添加提交事件监听器
+        loginForm.addEventListener("submit", (event) => {
+            // 阻止表单的默认提交行为（避免页面刷新，实现异步提交）
+            event.preventDefault();
+
+            // 检查表单的内置验证规则是否全部通过（如必填项、格式验证等）
+            if (loginForm.checkValidity()) {
+                // 使用fetch API异步提交登录表单数据到后端登录接口
+                fetch("/api/rest/user/login", {
+                    // 请求方法：POST（提交数据常用）
+                    method: "POST",
+                    // 请求体：将表单数据封装为FormData格式（自动处理表单字段，兼容文件等数据）
+                    body: new FormData(loginForm),
+                })
+                    // 处理接口返回的响应
+                    .then((resp) => {
+                        // 判断响应状态是否成功（HTTP状态码在200-299之间）
+                        if (resp.ok) {
+                            // 登录成功后跳转到首页
+                            window.location.href = "index.html";
+                        }
+                    })
+                    // 捕获请求过程中的异常（如网络错误、接口报错等）
+                    .catch((err) => {
+                        // 在控制台打印错误信息，便于调试
+                        console.error("Error:", err);
+                    });
+            } else {
+                // 表单验证不通过时，添加样式类（通常用于显示验证失败提示）
+                loginForm.classList.add("was-validated");
+            }
+        });
+    </script>
+</body>
+
 </html>

@@ -1,121 +1,177 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>用户管理页-XX管理系统</title>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <!-- Vendor CSS -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
-  <link href="assets/vendor/quill/quill.snow.css" rel="stylesheet" />
-  <link href="assets/vendor/quill/quill.bubble.css" rel="stylesheet" />
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
-  <link href="assets/vendor/simple-datatables/style.css" rel="stylesheet" />
-  <link href="assets/vendor/gridjs/dist/theme/mermaid.min.css" rel="stylesheet" />
+  <title>用户管理-XX管理系统</title>
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
 
-  <!-- Template CSS -->
-  <link href="assets/css/style.css" rel="stylesheet" />
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/gridjs/dist/theme/mermaid.min.css" />
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
 </head>
 
 <body>
   <header id="header" class="header fixed-top d-flex align-items-center">
-    <div class="d-flex align-items-center w-100">
-      <div class="d-flex align-items-center">
-        <a href="index.html" class="logo d-flex align-items-center">
-          <img src="assets/img/logo.png" alt="logo" />
-          <span class="d-none d-lg-block">XX管理系统</span>
-        </a>
-        <i class="bi bi-list toggle-sidebar-btn ms-3"></i>
-      </div>
-
-      <nav class="header-nav ms-auto">
-        <ul class="d-flex align-items-center mb-0">
-          <li class="nav-item dropdown pe-3">
-            <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#">
-              <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle" />
-              <span class="d-none d-md-block ps-2">用户名</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <img src="assets/img/logo.png" alt="">
+        <span class="d-none d-lg-block">XX管理系统</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
     </div>
-  </header>
 
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+        <li class="nav-item dropdown pe-3">
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle">
+            <span class="d-none d-md-block dropdown-toggle ps-2">用户名</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6>Kevin Anderson</h6>
+              <span>Web Designer</span>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                <i class="bi bi-person"></i>
+                <span>个人资料</span>
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="pages-faq.html">
+                <i class="bi bi-question-circle"></i>
+                <span>帮助</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="#">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>注销</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <!-- ====== Sidebar ====== -->
   <aside id="sidebar" class="sidebar">
     <ul class="sidebar-nav" id="sidebar-nav">
       <li class="nav-item">
-        <a class="nav-link collapsed" href="index.html">
-          <i class="bi bi-grid"></i><span>主页</span>
+        <a class="nav-link active" href="index.html">
+          <i class="bi bi-grid"></i>
+          <span>主页</span>
         </a>
       </li>
+      <!-- End Dashboard Nav -->
+
       <li class="nav-item">
-        <a class="nav-link" data-bs-target="#system-nav" data-bs-toggle="collapse" href="#">
+        <a class="nav-link" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
           <i class="bi bi-menu-button-wide"></i><span>系统管理</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
-        <ul id="system-nav" class="nav-content collapse show" data-bs-parent="#sidebar-nav">
+        <ul id="components-nav" class="nav-content" data-bs-parent="#sidebar-nav">
           <li>
-            <a href="system-user.html" class="active"><i class="bi bi-circle-fill"></i><span>用户管理</span></a>
+            <a href="system-user.html" class="active"> <i class="bi bi-circle"></i><span>用户管理</span> </a>
           </li>
           <li>
-            <a href="system-role.html"><i class="bi bi-circle-fill"></i><span>角色管理</span></a>
+            <a href="system-role.html"> <i class="bi bi-circle"></i><span>角色管理</span> </a>
           </li>
           <li>
-            <a href="system-dept.html"><i class="bi bi-circle-fill"></i><span>部门管理</span></a>
+            <a href="system-dept.html"> <i class="bi bi-circle"></i><span>部门管理</span> </a>
           </li>
         </ul>
       </li>
+      <!-- End Components Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="blank.html">
+          <i class="bi bi-file-earmark"></i>
+          <span>空白模板页</span>
+        </a>
+      </li>
+      <!-- End Blank Page Nav -->
     </ul>
   </aside>
-
+  <!-- End Sidebar-->
   <main id="main" class="main">
     <div class="pagetitle">
-      <h1>用户管理</h1>
       <nav>
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="index.html">主页</a></li>
+          <li class="breadcrumb-item">系统管理</li>
           <li class="breadcrumb-item active">用户管理</li>
         </ol>
       </nav>
     </div>
     <!-- End Page Title -->
+    <section class="section">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">用户列表</h5>
 
-    <!-- End #main -->
+              <!-- Begin 查询表单 -->
+              <form id="searchForm" class="row row-cols-lg-auto g-3 mb-3 align-items-center">
+                <div class="col-12">
+                  <input type="text" class="form-control" placeholder="账号" name="username">
+                </div>
+                <div class="col-12">
+                  <input type="text" class="form-control" placeholder="姓名" name="name">
+                </div>
+                <div class="col-12">
+                  <input type="text" class="form-control" placeholder="联系电话" name="phone">
+                </div>
+                <div class="col-12">
+                  <select class="form-select" name="enableState">
+                    <option selected value="">状态</option>
+                    <option value="启用">启用</option>
+                    <option value="停用">停用</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> 查询</button>
+                  <button type="reset" class="btn btn-secondary"><i class="bi bi-arrow-repeat"></i> 重置</button>
+                  <button id="createUserButton" type="button" class="btn btn-success"><i class="bi bi-plus"></i>
+                    添加</button>
+                </div>
+              </form>
+              <!-- End 查询表单 -->
 
-    <!-- Begin 查询表单 -->
-    <form id="searchForm" class="row row-cols-lg-auto g-3 mb-3 align-items-center">
-      <div class="col-12">
-        <input type="text" class="form-control" placeholder="账号" name="username" />
+              <!-- 数据表格 -->
+              <div id="dataTable"></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="col-12">
-        <input type="text" class="form-control" placeholder="姓名" name="name" />
-      </div>
-      <div class="col-12">
-        <input type="text" class="form-control" placeholder="联系电话" name="phone" />
-      </div>
-      <div class="col-12">
-        <select class="form-select" name="enableState">
-          <option selected value="">状态</option>
-          <option value="启用">启用</option>
-          <option value="停用">停用</option>
-        </select>
-      </div>
-      <div class="col-12">
-        <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> 查询</button>
-        <button type="reset" class="btn btn-secondary"><i class="bi bi-arrow-repeat"></i> 重置</button>
-        <button id="createUserButton" type="button" class="btn btn-success"><i class="bi bi-plus"></i>
-          添加</button>
-      </div>
-    </form>
-    <!-- End 查询表单 -->
-
-    <!-- 数据表格 -->
-    <div id="dataTable"></div>
-
     </section>
+
   </main>
+  <!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; Copyright <strong><span>XX管理系统</span></strong>. All Rights Reserved
+    </div>
+    <div class="credits">Designed by 2023030101023-刘康</div>
+  </footer>
+  <!-- End Footer -->
+
   <!-- 操作成功消息提醒 -->
   <div class="toast-container position-fixed top-0 end-0 p-3">
     <div id="successToastEl" class="toast hide bg-success text-white" role="alert" aria-live="assertive"
@@ -123,8 +179,9 @@
       <div class="toast-body" id="successToastMessage">successMessage</div>
     </div>
   </div>
+
   <!-- 启用 | 停用用户的消息确认框 -->
-  <div class="toast-container position-fixed top-50 start-50 translate-middle">
+  <div class="toast-container position-fixed top-50 start-50">
     <div id="toggleUserToastEl" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
       <div class="toast-body">
         <span id="toggleUserToastMessage"></span>
@@ -136,10 +193,10 @@
       </div>
     </div>
   </div>
+
   <!-- 重置密码模态框 -->
-  <div class="modal fade" id="resetPwdModalEl" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="resetPwdModalEl" tabindex="-1">
     <form id="resetPwdForm" class="needs-validation" novalidate>
-      <input type="hidden" id="resetPwdUserId" />
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
           <div class="modal-header">
@@ -149,13 +206,13 @@
           <div class="modal-body">
             <div class="row mb-3" id="resetPwdAlert"></div>
             <div class="row mb-3">
-              <label for="inputPassword" class="col-sm-4 col-form-label">请输入新密码：</label>
+              <label for="inputPassword" class="col-sm-4 col-form-label">请输入新密码:</label>
               <div class="col-sm-8">
                 <input type="password" class="form-control" id="inputPassword" name="password" required />
               </div>
             </div>
             <div class="row mb-3">
-              <label for="inputPasswordRepeat" class="col-sm-4 col-form-label">再次输入密码：</label>
+              <label for="inputPasswordRepeat" class="col-sm-4 col-form-label">再次输入密码:</label>
               <div class="col-sm-8">
                 <input type="password" class="form-control" id="inputPasswordRepeat" name="passwordRepeat" required />
               </div>
@@ -170,54 +227,52 @@
     </form>
   </div>
 
-  <!-- 编辑用户信息模态框 -->
-  <div class="modal fade" id="editUserModalEl" tabindex="-1" aria-hidden="true">
+  <!-- 编辑用户模态框 -->
+  <div class="modal fade" id="editUserModalEl" tabindex="-1">
     <form id="editUserForm" class="needs-validation" novalidate>
-      <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
           <div class="modal-header">
             <h5 class="modal-title" id="editUserModalTitle">编辑用户</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
-
           <div class="modal-body">
             <div class="row mb-3" id="editUserAlert"></div>
-
             <div class="row mb-3">
-              <label class="col-sm-2 col-form-label text-end">账号</label>
+              <label for="usernameInput" class="col-sm-2 col-form-label text-end">账号/用户名</label>
               <div class="col-sm-10">
-                <input type="text" class="form-control" name="username" required />
+                <input class="form-control" id="usernameInput" name="username" required />
               </div>
             </div>
-
             <div class="row mb-3">
-              <label class="col-sm-2 col-form-label text-end">状态</label>
+              <label for="nameInput" class="col-sm-2 col-form-label text-end">姓名</label>
               <div class="col-sm-10">
-                <select class="form-select" name="enableState" required>
-                  <option value="启用">启用</option>
-                  <option value="停用">停用</option>
+                <input class="form-control" id="nameInput" name="name" required />
+              </div>
+            </div>
+            <div id="passwordEdit" class="row mb-3 d-none">
+              <label class="col-sm-2 col-form-label text-end">密码</label>
+              <div class="col-sm-10">
+                <input type="password" class="form-control" name="password" disabled />
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="phoneInput" class="col-sm-2 col-form-label text-end">手机号码</label>
+              <div class="col-sm-10">
+                <input class="form-control" id="phoneInput" name="phone" required />
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="emailInput" class="col-sm-2 col-form-label text-end">邮箱</label>
+              <div class="col-sm-10">
+                <input class="form-control" id="emailInput" name="email" required />
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="deptSelect" class="col-sm-2 col-form-label text-end">部门</label>
+              <div class="col-sm-10">
+                <select class="form-select" id="deptSelect" name="deptId" required>
                 </select>
-              </div>
-            </div>
-
-            <div class="row mb-3">
-              <label class="col-sm-2 col-form-label text-end">姓名</label>
-              <div class="col-sm-10">
-                <input type="text" class="form-control" name="name" required />
-              </div>
-            </div>
-
-            <div class="row mb-3">
-              <label class="col-sm-2 col-form-label text-end">手机</label>
-              <div class="col-sm-10">
-                <input type="text" class="form-control" name="phone" required />
-              </div>
-            </div>
-
-            <div class="row mb-3">
-              <label class="col-sm-2 col-form-label text-end">邮箱</label>
-              <div class="col-sm-10">
-                <input type="email" class="form-control" name="email" required />
               </div>
             </div>
             <div class="row mb-3">
@@ -226,7 +281,6 @@
                 <select class="form-select" id="roleSelect" name="roleId" required></select>
               </div>
             </div>
-
             <div class="row mb-3">
               <label for="profileImage" class="col-sm-2 col-form-label text-end">头像</label>
               <div class="col-sm-10">
@@ -244,223 +298,188 @@
                 <div class="row mb-3" id="uploadAvatarAlert"></div>
               </div>
             </div>
-
-            <!-- 密码框模板（默认隐藏） -->
-            <div id="passwordEdit" class="row mb-3 d-none">
-              <label class="col-sm-2 col-form-label text-end">密码</label>
-              <div class="col-sm-10">
-                <input type="password" class="form-control" name="password" required />
-              </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+              <button type="submit" class="btn btn-primary">提交</button>
             </div>
           </div>
-
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
-            <button type="submit" class="btn btn-primary">保存</button>
-          </div>
         </div>
-      </div>
     </form>
   </div>
-  <!-- ======= Footer ======= -->
-  <footer id="footer" class="footer">
-    <div class="copyright">
-      &copy; Copyright <strong><span>XX管理系统</span></strong>. All Rights Reserved
-    </div>
-    <div class="credits">
-      Designed by 2023030101023-刘康
-    </div>
-  </footer>
-  <!-- End Footer -->
 
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- Vendor JS File -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.min.js"></script>
   <script src="assets/vendor/gridjs/dist/gridjs.umd.js"></script>
   <script src="assets/vendor/gridjs/I10n/dist/l10n.umd.js"></script>
   <script src="assets/vendor/moment/moment.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/main.js"></script>
 
-
   <script>
-    function addQueryParam(baseUrl, query) {
-      if (!query) return baseUrl;
-      return baseUrl.indexOf("?") > -1 ? baseUrl + "&" + query : baseUrl + "?" + query;
+    function addQueryParams(baseUrl, params) {
+      const separator = baseUrl.includes('?') ? '&' : '?';
+      return baseUrl + separator + params;
     }
-
-    function createAlert(container, message, type) {
-      if (!container) return;
-      container.innerHTML = `<div class="alert alert-${type || "danger"} mb-0">${message || "操作失败"}</div>`;
-    }
-
+    // 定义用户列表数据接口请求地址
     const url = "/api/rest/user";
 
-    // 本地示例数据（3条）
-    const localUsers = [
-      { id: 10001, username: "admin01", enableState: "启用", name: "张三", phone: "13800000001", email: "admin01@example.com", updateAt: "2026-03-18 09:30:12", roleId: "1", avatar: null },
-      { id: 10002, username: "test02", enableState: "停用", name: "李四", phone: "13800000002", email: "test02@example.com", updateAt: "2026-03-17 14:22:45", roleId: "2", avatar: null },
-      { id: 10003, username: "user03", enableState: "启用", name: "王五", phone: "13800000003", email: "user03@example.com", updateAt: "2026-03-16 20:08:30", roleId: "2", avatar: null },
-    ];
-    function toGridRows(list) {
-      return list.map((item) => [
-        item.id,
-        item.username,
-        item.enableState,
-        item.name,
-        item.phone,
-        item.email,
-        item.updateAt,
-      ]);
-    }
-
+    // 定义表格列配置数组，每一个对象代表表格的一列
     const columns = [
-      { id: "id", hidden: true },
-      { id: "username", name: "用户名" },
-      { id: "enableState", name: "状态" },
-      { id: "name", name: "姓名" },
-      { id: "phone", name: "手机" },
-      { id: "email", name: "邮箱" },
-      { id: "updateAt", name: "更新时间" },
+      {
+        id: "id", // 列标识，对应后端返回数据的字段名
+        hideen: true, // 列表表头显示的名称
+      },
+      {
+        id: "username", // 列标识，用户名
+        name: "用户名", // 列表表头显示的名称
+      },
+      {
+        id: "enableState", // 列标识，用户状态
+        name: "状态", // 列表表头显示的名称
+      },
+      {
+        id: "name", // 列标识，真实姓名
+        name: "姓名", // 列表表头显示的名称
+      },
+      {
+        id: "phone", // 列标识，手机号码
+        name: "手机", // 列表表头显示的名称
+      },
+      {
+        id: "email", // 列标识，联系邮箱
+        name: "邮箱", // 列表表头显示的名称
+      },
+      {
+        id: "updateAt", // 列标识，更新时间
+        name: "更新时间", // 列表表头显示的名称
+      },
       {
         name: "操作",
         width: "25%",
-        formatter: (_, row) => {
-          const enabled = row.cells[2] && row.cells[2].data === "启用";
-          return gridjs.html(`
-          <button type="button" class="btn btn-sm btn-primary edit-user-btn">编辑</button>
-          <button type="button" class="btn btn-sm btn-warning reset-pwd-btn ms-1">
-            <i class="bi bi-lock"></i> 重置密码
-          </button>
-          <button type="button" class="btn btn-sm ${enabled ? "btn-danger" : "btn-success"} toggle-user-btn ms-1">
-            <i class="bi ${enabled ? "bi-x-lg" : "bi-check-lg"}"></i> ${enabled ? "停用" : "启用"}
-          </button>
-        `);
-        },
+        formatter: (_, row) =>
+          gridjs.html(`
+      <button type="button" class="btn btn-sm btn-primary update-user-btn me-1">
+        <i class="bi bi-pencil-square"></i> 编辑
+      </button>
+      <button type="button" class="btn btn-sm btn-warning reset-pwd-btn me-1">
+        <i class="bi bi-lock"></i> 重置密码
+      </button>
+      <button type="button" class="btn btn-sm btn-${row.cells[2].data === "启用" ? "danger" : "success"} toggle-user-btn me-1">
+        ${row.cells[2].data === "启用" ? '<i class="bi bi-x"></i> 停用' : '<i class="bi bi-check"></i> 启用'}
+      </button>
+    `),
       },
     ];
 
+    // 初始化用户列表数组，用于存储从服务端获取的用户数据
+    let users = [];
     const server = {
       url,
-      then: (data) =>
-        (data.content || []).map((item) => [
+      then: (data) => {
+        // 将服务端返回的用户列表数据存储到全局users数组中
+        users = data.content;
+        return data.content.map((item) => [
           item.id,
           item.username,
           item.enableState,
           item.name,
           item.phone,
           item.email,
-          item.updateAt ? moment(item.updateAt).format("YYYY-MM-DD HH:mm:ss") : "",
-        ]),
-      total: (data) => data.totalElements || 0,
+          item.updateAt ? moment(item.updateAt).format("YYYY-MM-DD hh:mm:ss") : "",
+        ]);
+      },
+      total: (data) => data.totalElements,
     };
 
+    // 定义分页配置
     const pagination = {
-      limit: 10,
+      limit: 10, // 每页显示10条数据
       server: {
-        url: (prev, page, limit) => addQueryParam(prev, `size=${limit}&page=${page}`),
+        // 分页参数到服务端参数的映射:生成页码、每页条数、Zodda 相关参数// 调用addQueryParams函数，拼接分页参数（limit）和页码参数（page）
+        url: (prev, page, limit) =>
+          addQueryParams(prev, `size=${limit}&page=${page}`),
       },
     };
 
+    // 定义Grid.js的核心配置选项
     const options = {
-      columns,
-      pagination: { limit: 10 },
-      data: toGridRows(localUsers),
-      language: gridjs.l10n.cnCN,
+      columns, // 表格列配置
+      pagination, // 分页配置
+      server, // 服务端数据配置
+      language: gridjs.l10n.zhCN, // 设置为简体中文
     };
 
+    // 页面加载完成后执行初始化函数
     window.onload = function () {
+      // 新建Grid.js表格实例，传入配置选项
       const grid = new gridjs.Grid(options);
-      grid.render(document.getElementById("dataTable"));
 
-      const successToastEl = document.getElementById("successToastEl");
-      const successToastMessage = document.getElementById("successToastMessage");
-      const successToast = new bootstrap.Toast(successToastEl, { autohide: true, delay: 2000 });
+      // 将表格渲染到页面上id="dataTable"的元素中（实现前的HTML里id="dataTable"的元素）
+      const dataTableElement = document.getElementById("dataTable");
+      if (dataTableElement) {
+        grid.render(dataTableElement);
+      } else {
+        console.error("未找到 id 为 dataTable 的容器");
+      }
 
-      const toggleUserToastEl = document.getElementById("toggleUserToastEl");
-      const toggleUserToastMessage = document.getElementById("toggleUserToastMessage");
-      const toggleUserAlert = document.getElementById("toggleUserAlert");
-      const confirmToggleUserBtn = document.getElementById("confirmToggleUserBtn");
-      const toggleUserToast = new bootstrap.Toast(toggleUserToastEl, { autohide: false });
-
-      const createUserButton = document.getElementById("createUserButton");
-
-      const resetPwdModalEl = document.getElementById("resetPwdModalEl");
-      const resetPwdForm = document.getElementById("resetPwdForm");
-      const resetPwdAlert = document.getElementById("resetPwdAlert");
-      const resetPwdModal = new bootstrap.Modal(resetPwdModalEl, { keyboard: false });
-
-      const editUserModalEl = document.getElementById("editUserModalEl");
-      const editUserModal = new bootstrap.Modal(editUserModalEl, { keyboard: false });
-      const editUserForm = document.getElementById("editUserForm");
-      const editUserAlert = document.getElementById("editUserAlert");
-      const editUserModalTitle = document.getElementById("editUserModalTitle");
-      const passwordEdit = document.getElementById("passwordEdit");
-
-      let userId = null;
-
+      // 获取搜索表单元素（实现前的HTML里id="searchForm"的表单）
       const searchForm = document.getElementById("searchForm");
+      // 为搜索表单绑定提交事件监听
       searchForm.addEventListener("submit", (event) => {
+        // 阻止表单默认提交行为（避免页面刷新）
         event.preventDefault();
-        const formData = new FormData();
-        formData.set("username", (searchForm.username.value || "").trim());
-        formData.set("name", (searchForm.name.value || "").trim());
-        formData.set("phone", (searchForm.phone.value || "").trim());
-        formData.set("enableState", (searchForm.enableState.value || "").trim());
 
+        // 创建FormData对象，用于收集表单数据
+        const formData = new FormData();
+        // 收集各个搜索条件（有值则添加）
+        formData.append("username", searchForm.username.value.trim());
+        formData.append("name", searchForm.name.value.trim());
+        formData.append("phone", searchForm.phone.value.trim());
+        formData.append("enableState", searchForm.enableState.value.trim());
+
+        // 将FormData转换为URLSearchParams对象（方便拼接成URL查询参数）
         const searchParams = new URLSearchParams(formData);
-        options.server.url = addQueryParam(url, searchParams.toString());
+        // 更新服务端接口URL，拼接搜索参数
+        options.server.url = addQueryParams(url, searchParams.toString());
+        // 更新表格配置并重新渲染，实现带搜索条件的查询
         grid.updateConfig(options).forceRender();
       });
 
-      searchForm.addEventListener("reset", () => {
-        setTimeout(() => {
-          options.server.url = url;
-          grid.updateConfig(options).forceRender();
-        }, 0);
+      const successToastEl = document.getElementById("successToastEl"); // DOM
+      const successToast = new bootstrap.Toast(successToastEl, {
+        autohide: true,
+        delay: 2000,
       });
 
-      resetPwdModalEl.addEventListener("hidden.bs.modal", () => {
+      // 重置用户密码
+      // 获取重置密码弹窗的DOM元素
+      const resetPwdModalEl = document.getElementById("resetPwdModalEl"); // DOM 对象
+      // 初始化Bootstrap模态框实例，禁用键盘关闭功能
+      const resetPwdModal = new bootstrap.Modal(resetPwdModalEl, {
+        keyboard: false,
+      }); // Bootstrap Modal 对象
+
+      // 监听重置密码弹窗隐藏完成的事件（hidden.bs.modal是Bootstrap模态框的隐藏完成事件）
+      resetPwdModalEl.addEventListener("hidden.bs.modal", (event) => {
+        // 重置表单数据到初始状态
         resetPwdForm.reset();
+        // 移除表单的验证样式类（was-validated是Bootstrap表单验证的样式类）
         resetPwdForm.classList.remove("was-validated");
+        // 清空弹窗中的提示信息内容
         resetPwdAlert.innerHTML = "";
+        userAvatarImg.src = "assets/img/user.png";
       });
 
-      editUserModalEl.addEventListener("hidden.bs.modal", () => {
-        editUserForm.reset();
-        editUserForm.classList.remove("was-validated");
-        editUserAlert.innerHTML = "";
-
-        const passwordClone = editUserForm.querySelector("#passwordClone");
-        if (passwordClone) {
-          passwordClone.remove();
-        }
-      });
-
-      // 新增用户按钮
-      createUserButton.addEventListener("click", () => {
-        const passwordClone = passwordEdit.cloneNode(true);
-        passwordClone.id = "passwordClone";
-        passwordClone.classList.remove("d-none");
-        editUserForm.querySelectorAll("div.row.mb-3")[2].after(passwordClone);
-
-        userId = null;
-        editUserModalTitle.innerText = "新增用户";
-        editUserModal.show();
-      });
+      // 初始化用户ID变量，用于存储当前选中要重置密码的用户ID
+      let userId = null;
 
       grid.on("cellClick", (...args) => {
         const event = args[0];
-        const row = args[3];
-
-        if (!row || !row.cells) return;
-        userId = row.cells[0] ? row.cells[0].data : null;
-
-        if (event.target.classList.contains("edit-user-btn")) {
-          editUserModalTitle.innerText = "编辑用户";
-          editUserForm.username.value = row.cells[1] ? row.cells[1].data : "";
-          editUserForm.enableState.value = row.cells[2] ? row.cells[2].data : "启用";
-          editUserForm.name.value = row.cells[3] ? row.cells[3].data : "";
-          editUserForm.phone.value = row.cells[4] ? row.cells[4].data : "";
-          editUserForm.email.value = row.cells[5] ? row.cells[5].data : "";
-          editUserModal.show();
+        userId = args[3].cells[0].data;
+        // 从全局用户列表中查找当前点击行对应的完整用户信息
+        const user = users.find((item) => item.id === userId);
+        // 边界判断:如果用户ID不存在或未找到对应用户信息，直接终止执行
+        if (!userId || !user) {
           return;
         }
 
@@ -471,192 +490,351 @@
 
         if (event.target.classList.contains("toggle-user-btn")) {
           const message =
-            row.cells[2].data === "启用"
-              ? `请确认要"停用"用户${row.cells[1].data}`
-              : `请确认要"启用"用户${row.cells[1].data}`;
+            user.enableState === "启用"
+              ? `请确认要"停用"用户${user.username}`
+              : `请确认要"启用"用户${user.username}`;
           toggleUserToastMessage.innerText = message;
-          toggleUserAlert.innerHTML = "";
           toggleUserToast.show();
-        }
-      });
-
-      confirmToggleUserBtn.addEventListener("click", () => {
-        if (!userId) {
-          createAlert(toggleUserAlert, "未找到用户ID", "danger");
           return;
         }
 
-        fetch(`/api/rest/user/${userId}/toggle`, { method: "PATCH" })
-          .then((resp) => {
-            if (resp.ok) {
-              toggleUserToast.hide();
-              successToastMessage.innerText = "切换用户状态成功";
-              successToast.show();
-              grid.updateConfig(options).forceRender();
+        // 判断是否点击了"编辑用户"按钮
+        if (event.target.classList.contains("update-user-btn")) {
+          editUserModalTitle.innerText = "编辑用户";
+
+          // 显示编辑用户的模态框
+          editUserModal.show();
+
+          // 将当前用户信息填充到编辑表单的对应字段中
+          editUserForm.username.value = user.username; // 用户名
+          editUserForm.name.value = user.name; // 真实姓名
+          editUserForm.phone.value = user.phone; // 手机号码
+          editUserForm.email.value = user.email; // 电子邮箱
+          editUserForm.deptId.value = user.dept.id; // 部门ID
+          editUserForm.roleId.value = user.role.id; // 角色ID
+
+          if (event.target.classList.contains("update-user-btn")) {
+
+            // ===== 头像信息回显逻辑 =====
+            // 1. 将当前用户的头像ID赋值给表单的avatar字段（用于后续表单提交）
+            editUserForm.avatar.value = user.avatar;
+            // 2. 根据用户是否有头像，设置预览图的显示内容
+            if (user.avatar) {
+              // 如果用户有头像ID:拼接后端附件接口地址，加载用户的真实头像
+              // /api/rest/attachment/${user.avatar}:通过头像ID获取对应图片的接口
+              userAvatarImg.src = `/api/rest/attachment/${user.avatar}`;
             } else {
-              resp.json().then((err) => createAlert(toggleUserAlert, err.message, "danger"));
+              // 如果用户无头像ID:显示默认用户头像
+              userAvatarImg.src = "assets/img/user.png";
             }
-          })
-          .catch(() => createAlert(toggleUserAlert, "请求失败", "danger"));
+            return;
+          }
+
+          return; // 终止后续逻辑
+        }
       });
 
+      // 监听重置密码表单的提交事件
       resetPwdForm.addEventListener("submit", (event) => {
+        // 阻止表单默认的提交行为（避免页面刷新）
         event.preventDefault();
 
-        if (!resetPwdForm.checkValidity()) {
-          resetPwdForm.classList.add("was-validated");
-          return;
-        }
-        if (!userId) {
-          createAlert(resetPwdAlert, "未找到用户ID", "danger");
-          return;
-        }
+        // 检查表单是否通过Bootstrap的内置验证规则
+        if (resetPwdForm.checkValidity()) {
+          // 创建FormData对象，用于收集表单数据
+          const formData = new FormData();
+          // 收集密码输入框的值（去除首尾空格）并添加到FormData
+          formData.set("password", resetPwdForm.password.value.trim());
+          // 收集确认密码输入框的值（去除首尾空格）并添加到FormData
+          formData.set("passwordRepeat", resetPwdForm.passwordRepeat.value.trim());
+          // 将FormData转换为普通对象后再序列化为JSON字符串，适配接口参数格式
+          const jsonStr = JSON.stringify(Object.fromEntries(formData));
 
-        const formData = new FormData();
-        formData.set("password", (resetPwdForm.password.value || "").trim());
-        formData.set("passwordRepeat", (resetPwdForm.passwordRepeat.value || "").trim());
-
-        fetch(`/api/rest/user/${userId}/update-password`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(Object.fromEntries(formData)),
-        })
-          .then((resp) => {
+          // 发送PATCH请求到重置密码接口，携带用户ID和新密码信息
+          fetch(`/api/rest/user/${userId}/update-password`, {
+            method: "PATCH", // 使用PATCH方法更新资源（符合RESTful规范）
+            headers: { "Content-Type": "application/json" }, // 指定请求体为JSON格式
+            body: jsonStr, // 提交JSON格式的密码数据
+          }).then((resp) => {
+            // 判断接口响应是否成功（HTTP状态码200-299）
             if (resp.ok) {
+              // 密码重置成功:关闭弹窗
               resetPwdModal.hide();
+              // 设置成功提示文本并显示提示框
               successToastMessage.innerText = "重置密码成功";
               successToast.show();
+              // 刷新表格数据（重新渲染表格，确保数据最新）
               grid.updateConfig(options).forceRender();
             } else {
-              resp.json().then((err) => createAlert(resetPwdAlert, err.message, "danger"));
+              // 接口响应失败:解析错误信息并展示
+              resp.json().then((err) => {
+                // 创建错误提示框，显示接口返回的错误信息（danger为Bootstrap危险样式）
+                createAlert(resetPwdAlert, err.message, "danger");
+              });
             }
-          })
-          .catch(() => createAlert(resetPwdAlert, "请求失败", "danger"));
+          });
+        } else {
+          // 表单验证不通过:添加was-validated类，触发Bootstrap的表单验证样式提示
+          resetPwdForm.classList.add("was-validated");
+        }
       });
 
-      // 编辑/新增用户提交
+      // 获取页面中用于展示用户提示的toast元素（通过ID定位）
+      // toggleUserToastEl 是这个DOM元素的引用变量名
+      const toggleUserToastEl = document.getElementById("toggleUserToastEl");
+
+      // 基于获取到的DOM元素初始化Bootstrap的Toast组件
+      // 参数1: 要初始化的toast DOM元素
+      // 参数2: 配置项对象 - autohide: false 表示Toast不会自动隐藏，需要手动关闭
+      const toggleUserToast = new bootstrap.Toast(toggleUserToastEl, {
+        autohide: false,
+      });
+
+      // 启用|停用用户的确认按钮事件监听
+      // 获取页面中"确认切换用户状态"的按钮DOM元素
+      const confirmToggleUserBtn = document.getElementById("confirmToggleUserBtn");
+
+      // 为确认按钮绑定点击事件监听器
+      confirmToggleUserBtn.addEventListener("click", (event) => {
+        // 发送PATCH请求到后端接口，切换指定用户的启用/停用状态
+        // 接口地址: /api/rest/user/${userId}/toggle （userId为目标用户的ID）
+        // 请求方法: PATCH（符合RESTful规范，用于资源的部分更新）
+        fetch(`/api/rest/user/${userId}/toggle`, {
+          method: "PATCH",
+        }).then((resp) => {
+          // 判断响应状态是否成功（HTTP状态码200-299）
+          if (resp.ok) {
+            // 1. 隐藏用户状态切换的确认弹窗
+            toggleUserToast.hide();
+            // 2. 设置成功提示语并显示成功弹窗
+            successToastMessage.innerText = "切换用户状态成功";
+            successToast.show();
+            // 3. 更新表格配置并强制重新渲染，刷新用户状态显示
+            grid.updateConfig(options).forceRender();
+          } else {
+            // 请求失败（如权限不足、用户不存在、服务器错误等）
+            // 解析后端返回的JSON格式错误信息
+            resp.json().then((err) => {
+              // 在确认弹窗区域创建错误提示框
+              // 参数说明: toggleUserAlert-提示容器，err.message-错误信息，"danger"-Bootstrap危险样式（红色）
+              createAlert(toggleUserAlert, err.message, "danger");
+            });
+          }
+        });
+      });
+
+      const editUserModalEl = document.getElementById("editUserModalEl");
+      const editUserModal = new bootstrap.Modal(editUserModalEl, {
+        keyboard: false,
+      });
+
+      const editUserForm = document.getElementById("editUserForm");
+      const passwordEdit = document.getElementById("passwordEdit");
+      const editUserModalTitle = document.getElementById("editUserModalTitle");
+      editUserModalEl.addEventListener("hidden.bs.modal", (event) => {
+        editUserForm.reset();
+        editUserForm.classList.remove("was-validated");
+        editUserAlert.innerHTML = "";
+        uploadAvatarAlert.innerHTML = "";
+        userAvatarImg.src = "assets/img/user.png";
+        editUserForm.avatar.value = "";
+
+        // 1. 在编辑用户表单中查找之前动态创建的克隆密码框元素
+        const passwordClone = editUserForm.querySelector("#passwordClone");
+
+        // 2. 安全校验:如果找到该克隆密码框（避免空指针错误）
+        if (passwordClone) {
+          // 3. 从DOM中移除该克隆密码框，清理临时添加的元素
+          //    防止多次打开创建用户模态框时重复添加密码框
+          passwordClone.remove();
+        }
+      });
+
+      /**
+       * 从后端接口获取所有部门数据，并渲染到页面的部门下拉选择框中
+       * 接口地址:/api/rest/dept/all - 返回所有部门的列表数据
+       */
+      fetch("/api/rest/dept/all")
+        // 第一步:将响应转换为JSON格式（解析后端返回的JSON数据）
+        .then((resp) => resp.json())
+        // 第二步:处理解析后的部门数据
+        .then((data) => {
+          // 获取页面上的部门下拉选择框DOM元素（deptSelect为下拉框的id）
+          const deptSelect = document.getElementById("deptSelect");
+
+          // 遍历后端返回的部门数据数组，为每个部门创建一个下拉选项
+          data.forEach((item) => {
+            // 创建<option>标签元素（下拉选项）
+            const option = document.createElement("option");
+            option.value = item.id; // 设置选项的值为部门ID（提交表单时传递的值）
+            option.innerText = item.name; // 设置选项显示的文本为本部门名称（用户可见）
+
+            // 将创建的部门选项添加到下拉选择框中
+            deptSelect.appendChild(option);
+          });
+        });
+
+      // 获取角色数据
+      fetch("/api/rest/role/all")
+        .then((resp) => resp.json())
+        .then((data) => {
+          const roleSelect = document.getElementById("roleSelect");
+          data.forEach((item) => {
+            const option = document.createElement("option");
+            option.value = item.id;
+            option.innerText = item.name;
+            roleSelect.appendChild(option);
+          });
+        });
+
       editUserForm.addEventListener("submit", (event) => {
         event.preventDefault();
+        if (editUserForm.checkValidity()) {
+          const formData = new FormData(editUserForm);
+          const jsonStr = JSON.stringify(Object.fromEntries(formData));
+          const editUrl = userId ? `${url}/${userId}` : url;
+          const editMethod = userId ? "PATCH" : "POST";
 
-        if (!editUserForm.checkValidity()) {
-          editUserForm.classList.add("was-validated");
-          return;
-        }
-
-        const formData = new FormData(editUserForm);
-        const jsonStr = JSON.stringify(Object.fromEntries(formData));
-        const editUrl = userId ? `${url}/${userId}` : url;
-        const editMethod = userId ? "PATCH" : "POST";
-
-        fetch(editUrl, {
-          method: editMethod,
-          headers: { "Content-Type": "application/json" },
-          body: jsonStr,
-        })
-          .then((resp) => {
+          fetch(editUrl, {
+            method: editMethod,
+            headers: { "Content-Type": "application/json" },
+            body: jsonStr,
+          }).then((resp) => {
             if (resp.ok) {
               editUserModal.hide();
               successToastMessage.innerText = userId ? "更新用户信息成功" : "创建用户成功";
               successToast.show();
               grid.updateConfig(options).forceRender();
             } else {
-              resp.json().then((err) => createAlert(editUserAlert, err.message, "danger"));
+              // 出错了
+              resp.json().then((err) => {
+                createAlert(editUserAlert, err.message, "danger");
+              });
             }
-          })
-          .catch(() => createAlert(editUserAlert, "请求失败", "danger"));
+          });
+        } else {
+          editUserForm.classList.add("was-validated");
+        }
       });
 
-      const roleSelect = document.getElementById("roleSelect");
-      const avatarFileInput = document.getElementById("avatarFileInput");
-      const uploadAvatarButton = document.getElementById("uploadAvatarButton");
-      const removeAvatarButton = document.getElementById("removeAvatarButton");
-      const userAvatarImg = document.getElementById("userAvatarImg");
-      const uploadAvatarAlert = document.getElementById("uploadAvatarAlert");
+      // 为"创建用户"按钮绑定点击事件监听器
+      createUserButton.addEventListener("click", (event) => {
+        event.preventDefault();
+        editUserModalTitle.innerText = "添加用户";
 
-      // 本地角色示例（可替换为后端加载）
-      const localRoles = [
-        { id: "1", name: "管理员" },
-        { id: "2", name: "普通用户" },
-      ];
-      roleSelect.innerHTML = localRoles.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+        // 避免重复插入密码框
+        const oldPasswordClone = editUserForm.querySelector("#passwordClone");
+        if (oldPasswordClone) {
+          oldPasswordClone.remove();
+        }
 
-      // 上传按钮
+        // 1. 克隆密码输入框元素（深拷贝，保留所有子元素和属性）
+        const passwordClone = passwordEdit.cloneNode(true);
+
+        // 2. 为克隆的密码框设置唯一ID，避免DOM元素ID冲突
+        passwordClone.id = "passwordClone";
+
+        // 3. 移除克隆元素的隐藏样式类（d-none通常是Bootstrap的隐藏类），让密码框显示出来
+        passwordClone.classList.remove("d-none");
+
+        // 3.1 新增场景需要启用并必填密码字段
+        const passwordCloneInput = passwordClone.querySelector('input[name="password"]');
+        passwordCloneInput.disabled = false;
+        passwordCloneInput.required = true;
+        passwordCloneInput.value = "";
+
+        // 4. 将克隆的密码框插入到表单中指定位置:
+        //   - 先找到表单中第三个行元素（div.row.mb-3）
+        //   - 在该元素后面插入密码框（实现密码框的动态添加）
+        editUserForm.querySelectorAll("div.row.mb-3")[2].after(passwordClone);
+
+        // 5. 重置用户ID为null，表示当前是创建新用户（而非编辑已有用户）
+        userId = null;
+        editUserForm.avatar.value = "";
+        userAvatarImg.src = "assets/img/user.png";
+        uploadAvatarAlert.innerHTML = "";
+
+        // 6. 显示编辑/创建用户的模态框
+        editUserModal.show();
+      });
+
+      // 上传用户头像按钮的事件监听
       uploadAvatarButton.addEventListener("click", (event) => {
         event.preventDefault();
+        // 触发隐藏的文件选择输入框的点击事件
+        // 原理:将用户可见的"上传头像"按钮点击动作，映射到不可见的file类型input上
         avatarFileInput.click();
       });
 
-      // 删除按钮
+      // 删除用户头像按钮的事件监听
       removeAvatarButton.addEventListener("click", (event) => {
         event.preventDefault();
+        // 1. 将头像预览图片重置为默认用户头像（还原UI显示）
         userAvatarImg.src = "assets/img/user.png";
-        editUserForm.avatar.value = null;
-        uploadAvatarAlert.innerHTML = "";
+        // 2. 清空表单中头像字段的值（关键:确保提交表单时不会上传旧头像）
+        //    editUserForm.avatar 对应表单中file类型的头像输入框
+        editUserForm.avatar.value = "";
       });
 
-      // 文件上传
+      // 为头像文件选择框绑定文件变更事件监听
+      // 当用户选择了新的头像文件后，触发此逻辑
       avatarFileInput.addEventListener("change", (event) => {
+        // 1. 获取用户选择的文件列表（files是FileList对象，包含所有选中的文件）
         const files = event.target.files;
-        if (!files || files.length === 0) return;
 
-        const file = files[0];
-        const allowedTypes = ["image/jpeg", "image/png"];
-        if (!allowedTypes.includes(file.type)) {
-          createAlert(uploadAvatarAlert, "请上传 jpg 或是 png 格式的图片", "danger");
-          return;
-        }
+        // 2. 校验:确保用户确实选择了文件（避免无文件时执行后续逻辑）
+        if (files.length > 0) {
+          // 3. 取第一个选中的文件（头像上传仅支持单文件）
+          const file = files[0];
 
-        const maxSize = 1 * 1024 * 1024;
-        if (file.size > maxSize) {
-          createAlert(uploadAvatarAlert, "文件太大,请上传小于1M的图片", "danger");
-          return;
-        }
+          // ===== 文件格式校验 =====
+          // 定义允许上传的头像格式（仅支持jpeg和png）
+          const allowedTypes = ["image/jpeg", "image/png"];
+          // 如果选中的文件格式不在允许列表中
+          if (!allowedTypes.includes(file.type)) {
+            // 显示错误提示（createAlert为自定义提示函数，参数:容器、提示文本、样式类型）
+            createAlert(uploadAvatarAlert, "请上传 jpg 或是 png 格式的图片", "danger");
+            return; // 终止后续代码执行
+          }
 
-        const formData = new FormData();
-        formData.append("type", "头像");
-        formData.append("file", file);
+          // ===== 文件大小校验 =====
+          const maxSize = 1 * 1024 * 1024; // 定义最大文件大小:1MB（字节换算:1M = 1024*1024 字节）
+          // 如果文件大小超过1MB限制
+          if (file.size > maxSize) {
+            // 显示文件大小超限的错误提示
+            createAlert(uploadAvatarAlert, "文件太大,请上传小于1M的图片", "danger");
+            return; // 终止后续代码执行
+          }
 
-        fetch("/api/rest/attachment", {
-          method: "POST",
-          body: formData,
-        })
-          .then((resp) => {
-            if (!resp.ok) throw new Error("上传失败");
-            return resp.json();
+          // ===== 构造上传数据并提交 =====
+          // 1. 创建FormData对象（用于传输二进制文件数据，适配multipart/form-data格式）
+          const formData = new FormData();
+          // 2. 追加自定义参数:标识文件类型为"头像"
+          formData.append("type", "头像");
+          // 3. 追加选中的头像文件（key为"file"，后端需对应此参数名接收）
+          formData.append("file", file);
+
+          // 4. 使用fetch发送POST请求上传文件到后端接口
+          fetch("/api/rest/attachment", {
+            method: "POST", // 请求方法:POST（上传文件必须用POST/PUT）
+            body: formData, // 请求体:携带构造好的FormData（包含文件和自定义参数）
           })
-          .then((attachment) => {
-            userAvatarImg.src = attachment.url;
-            editUserForm.avatar.value = attachment.id;
-            uploadAvatarAlert.innerHTML = "";
-          })
-          .catch((err) => {
-            createAlert(uploadAvatarAlert, err.message, "danger");
-          });
-      });
-
-      editUserModalEl.addEventListener("hidden.bs.modal", () => {
-
-        userAvatarImg.src = "assets/img/user.png";
-        editUserForm.avatar.value = null;
-        avatarFileInput.value = "";
-        uploadAvatarAlert.innerHTML = "";
-      });
-
-      if (event.target.classList.contains("edit-user-btn") || event.target.classList.contains("update-user-btn")) {
-
-        const user = localUsers.find((u) => String(u.id) === String(userId)) || {};
-        editUserForm.roleId.value = user.roleId || (localRoles[0] ? localRoles[0].id : "");
-        editUserForm.avatar.value = user.avatar || "";
-
-        if (user.avatar) {
-          userAvatarImg.src = `/api/rest/attachment/${user.avatar}`;
-        } else {
-          userAvatarImg.src = "assets/img/user.png";
+            // 5. 第一步处理响应:将响应转为JSON格式（后端返回的是JSON数据）
+            .then((resp) => resp.json())
+            // 6. 第二步处理响应:上传成功后的逻辑
+            .then((attachment) => {
+              // 更新页面上的头像预览为上传后的图片URL
+              userAvatarImg.src = attachment.url;
+              // 将后端返回的附件ID存入表单的avatar字段（提交表单时携带此ID）
+              editUserForm.avatar.value = attachment.id;
+            })
+            // 7. 捕获请求异常（如网络错误、后端接口报错等）
+            .catch((err) => {
+              // 显示上传失败的错误提示
+              createAlert(uploadAvatarAlert, err.message, "danger");
+            });
         }
-
-        editUserModal.show();
-        return;
-      }
+      });
 
     };
   </script>
